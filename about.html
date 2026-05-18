@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — BAMBUU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ===== ABOUT PAGE ===== */
+
+    /* ── Hero ── */
+    .about-hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 60px 80px;
+      overflow: hidden;
+      background:
+        linear-gradient(to bottom, rgba(8,8,8,0.3) 0%, rgba(8,8,8,0.55) 50%, rgba(8,8,8,0.95) 100%),
+        url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1800&q=80') center top / cover no-repeat;
+    }
+    .about-hero-content { position: relative; z-index: 2; max-width: 800px; }
+    .about-hero-eyebrow {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .about-hero-eyebrow::before { content:''; display:inline-block; width:28px; height:1px; background:var(--accent); }
+    .about-hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(56px, 9vw, 130px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 0.92;
+      margin-bottom: 32px;
+    }
+    .about-hero-title em {
+      font-style: normal;
+      -webkit-text-stroke: 1px var(--white);
+      color: transparent;
+    }
+    .about-hero-sub {
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--white-dim);
+      max-width: 520px;
+      line-height: 1.65;
+    }
+
+    /* ── Shared section styles ── */
+    .about-section {
+      padding: 100px 60px;
+      border-top: 1px solid var(--black-light);
+    }
+    .about-section:first-of-type { border-top: none; }
+    .about-section-label {
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .about-section-label::after { content:''; flex: 1; height:1px; background:var(--black-light); max-width:80px; }
+
+    /* ── The Origin ── */
+    .origin-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .origin-headline {
+      font-family: var(--font-head);
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0;
+    }
+    .origin-headline em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .origin-text {
+      font-size: 15px;
+      color: var(--white-dim);
+      line-height: 1.85;
+    }
+    .origin-text p { margin-bottom: 20px; }
+    .origin-text p:last-child { margin-bottom: 0; }
+    .origin-pull {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.45;
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 28px 0;
+    }
+
+    /* ── The Numbers ── */
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 40px;
+    }
+    .number-block {
+      background: var(--black-soft);
+      padding: 48px 36px;
+      border-top: 2px solid var(--black-light);
+      transition: border-color 0.3s;
+    }
+    .number-block:hover { border-color: var(--accent); }
+    .number-big {
+      font-family: var(--font-head);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .number-label {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      line-height: 1.5;
+    }
+
+    /* ── Philosophy (manifesto style) ── */
+    .philosophy-section {
+      background: var(--black-soft);
+    }
+    .philosophy-layout {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .philosophy-headline {
+      font-family: var(--font-head);
+      font-size: clamp(48px, 7vw, 100px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 0.9;
+      margin-bottom: 48px;
+    }
+    .philosophy-headline em { font-style: normal; color: var(--accent); }
+    .philosophy-body {
+      font-size: 16px;
+      color: var(--white-dim);
+      line-height: 1.85;
+      border-top: 1px solid var(--black-light);
+      padding-top: 40px;
+    }
+    .philosophy-body p { margin-bottom: 24px; }
+    .philosophy-body strong { color: var(--white); font-weight: 600; }
+    .philosophy-pull {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      border-left: 3px solid var(--accent);
+      padding-left: 24px;
+      margin: 36px 0;
+      line-height: 1.4;
+    }
+
+    /* ── The Craft ── */
+    .craft-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .craft-img {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--black-mid);
+      position: relative;
+    }
+    .craft-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .craft-headline {
+      font-family: var(--font-head);
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .craft-headline em { font-style: normal; color: var(--accent); }
+    .craft-text {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.85;
+      margin-bottom: 36px;
+    }
+    .craft-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .craft-spec {
+      background: var(--black-mid);
+      padding: 20px;
+      border-left: 2px solid var(--black-light);
+      transition: border-color 0.2s;
+    }
+    .craft-spec:hover { border-color: var(--accent); }
+    .craft-spec-value {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .craft-spec-label {
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+
+    /* ── CTA ── */
+    .about-cta {
+      padding: 100px 60px;
+      text-align: center;
+      background: var(--black);
+      border-top: 1px solid var(--black-light);
+    }
+    .about-cta-eyebrow {
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .about-cta-title {
+      font-family: var(--font-head);
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 32px;
+    }
+    .about-cta-title em { font-style: normal; color: var(--accent); }
+    .about-cta-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 1023px) {
+      .about-hero { padding: 0 40px 60px; min-height: 70vh; }
+      .about-section { padding: 72px 40px; }
+      .origin-layout { grid-template-columns: 1fr; gap: 40px; }
+      .numbers-grid { grid-template-columns: 1fr 1fr; }
+      .craft-layout { grid-template-columns: 1fr; gap: 40px; }
+      .about-cta { padding: 72px 40px; }
+    }
+    @media (max-width: 767px) {
+      .about-hero { padding: 0 20px 48px; }
+      .about-section { padding: 56px 20px; }
+      .numbers-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+      .craft-specs { grid-template-columns: 1fr; }
+      .about-cta { padding: 56px 20px; }
+      .philosophy-section { padding: 56px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Viewer Ticker -->
+  <div class="viewer-ticker" id="viewerTicker">
+    <div class="viewer-left">
+      <span class="viewer-live-dot"></span>
+      <span class="viewer-message" id="viewerMessage">Connecting...</span>
+    </div>
+    <div class="viewer-right">
+      <span class="viewer-warning">10 PIECES. NO RESTOCK. NO EXCEPTIONS.</span>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-track">
+      <span>DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp; EXCLUSIVELY INDIA &nbsp;/&nbsp; DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp; EXCLUSIVELY INDIA &nbsp;/&nbsp; DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="nav-link">Shop</a>
+      <a href="index.html#products" class="nav-link">Drops</a>
+      <a href="index.html#lookbook" class="nav-link">Lookbook</a>
+    </div>
+    <a href="index.html" class="brand-logo">BAMBUU</a>
+    <div class="nav-countdown" id="navCountdown" aria-label="Next drop countdown">
+      <span class="nav-cd-eyebrow">NEXT DROP</span>
+      <span class="nav-cd-time" id="navCdTime">--:--:--</span>
+    </div>
+    <div class="nav-right">
+      <a href="about.html" class="nav-link" style="color:var(--white)">About</a>
+      <a href="#" class="nav-link nav-icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </a>
+      <a href="cart.html" class="nav-link nav-icon" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <nav class="mobile-nav">
+      <a href="index.html">Shop</a>
+      <a href="index.html#products">Drops</a>
+      <a href="index.html#lookbook">Lookbook</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="mobile-meta"><span>DROP 003 — LIVE NOW</span></div>
+  </div>
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="about-hero-content">
+      <div class="about-hero-eyebrow">The Brand</div>
+      <h1 class="about-hero-title">
+        WE DON'T<br />
+        DO <em>BASICS.</em><br />
+        WE DO<br />
+        DROPS.
+      </h1>
+      <p class="about-hero-sub">
+        BAMBUU is what happens when you stop making things for everyone
+        and start making things for the ten people who actually deserve them.
+      </p>
+    </div>
+  </section>
+
+  <!-- The Origin -->
+  <section class="about-section" id="origin">
+    <div class="about-section-label">01 — The Origin</div>
+    <div class="origin-layout">
+
+      <div>
+        <h2 class="origin-headline">
+          BUILT ON<br />
+          REFUSAL.<br />
+          <em>NOT TREND.</em>
+        </h2>
+      </div>
+
+      <div class="origin-text">
+        <p>
+          BAMBUU didn't start with a business plan. It started with a problem:
+          every streetwear brand in India was selling the same oversized silhouette,
+          the same drop announcements, the same fake scarcity. Restock at 2 AM.
+          "Limited edition" that ships for two more years.
+        </p>
+
+        <div class="origin-pull">
+          "We were tired of buying something 'exclusive'
+          and seeing it on three strangers the same week."
+        </div>
+
+        <p>
+          So we built the opposite. Ten units. One design. One run. No exceptions —
+          not even for us. When the tenth piece leaves, the design retires permanently.
+          Not paused. Not archived. Gone. The design never existed commercially after that.
+        </p>
+
+        <p>
+          The name? BAMBUU — because bamboo is one of the strongest materials on earth,
+          grows faster than anything around it, and once it's cut, it never grows back
+          in the same place. That's us. Relentless, fast, finite.
+        </p>
+
+        <p>
+          We are based in India. Every piece is cut, sewn, and finished here.
+          We don't outsource. We don't rush. We don't restock.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- The Numbers -->
+  <section class="about-section">
+    <div class="about-section-label">02 — The Numbers</div>
+    <div class="numbers-grid">
+      <div class="number-block">
+        <div class="number-big">3</div>
+        <div class="number-label">Drops released.<br/>Each one, a different world.</div>
+      </div>
+      <div class="number-block">
+        <div class="number-big">28</div>
+        <div class="number-label">Designs retired<br/>permanently. Gone forever.</div>
+      </div>
+      <div class="number-block">
+        <div class="number-big">280</div>
+        <div class="number-label">GSM premium<br/>combed cotton. Every piece.</div>
+      </div>
+      <div class="number-block">
+        <div class="number-big">0</div>
+        <div class="number-label">Restocks. Ever.<br/>Not a single one.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="about-section philosophy-section" id="manifesto">
+    <div class="philosophy-layout">
+      <div class="about-section-label">03 — The Philosophy</div>
+      <h2 class="philosophy-headline">
+        WHY ONLY<br /><em>TEN?</em>
+      </h2>
+      <div class="philosophy-body">
+        <p>
+          Because <strong>ten means something</strong>. It means the person who owns unit 1
+          and the person who owns unit 10 are the only two humans on earth who ever will.
+          That's not a marketing line. That's a mathematical fact we've locked into
+          the structure of this brand from the first stitch.
+        </p>
+        <div class="philosophy-pull">
+          "Limited editions get reprinted when brands need cash.
+          We don't reprint. We retire."
+        </div>
+        <p>
+          Most brands fake scarcity. They post a countdown, sell out,
+          then quietly bring it back six weeks later under a slightly different name.
+          That's not scarcity — that's theatre. We're not interested in theatre.
+        </p>
+        <p>
+          When we say <strong>ten pieces</strong>, we mean ten pieces.
+          When we say <strong>no restock</strong>, we mean the design is done.
+          The pattern is destroyed. The colourway is retired.
+          You either own it or you missed it — and there's no fixing that.
+        </p>
+        <p>
+          We built this model because we believe the value of a thing is determined
+          by its scarcity — not its price tag. You can charge ₹50,000 for a t-shirt
+          if you restock it endlessly and it means nothing. Or you can charge ₹7,500
+          for something that genuinely no longer exists after ten people claim it.
+          We chose the second option. Every time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Craft -->
+  <section class="about-section">
+    <div class="about-section-label">04 — The Craft</div>
+    <div class="craft-layout">
+
+      <div class="craft-img">
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900&q=80"
+             alt="BAMBUU craft — oversized tee construction detail" loading="lazy" />
+      </div>
+
+      <div class="craft-info">
+        <h2 class="craft-headline">
+          HEAVY BY<br />
+          DESIGN.<br />
+          <em>NOT ACCIDENT.</em>
+        </h2>
+        <p class="craft-text">
+          Every BAMBUU piece starts with 280GSM premium combed cotton — the kind that
+          holds its shape, drops the right way, and feels like you're wearing something
+          that was actually made for a human body. We don't use 180GSM and call it
+          premium. We don't cut corners on the blank and spend money on the print.
+          The base is the piece. Everything else is details.
+        </p>
+        <p class="craft-text">
+          The fit is boxy by design — 4-inch drop shoulder, extended back hem,
+          ribbed collar with proper weight. Size down if you want structured.
+          Size as marked if you want BAMBUU.
+        </p>
+        <div class="craft-specs">
+          <div class="craft-spec">
+            <div class="craft-spec-value">280 GSM</div>
+            <div class="craft-spec-label">Premium Combed Cotton</div>
+          </div>
+          <div class="craft-spec">
+            <div class="craft-spec-value">100%</div>
+            <div class="craft-spec-label">Made In India</div>
+          </div>
+          <div class="craft-spec">
+            <div class="craft-spec-value">4"</div>
+            <div class="craft-spec-label">Drop Shoulder</div>
+          </div>
+          <div class="craft-spec">
+            <div class="craft-spec-value">0</div>
+            <div class="craft-spec-label">Shortcuts Taken</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="about-cta">
+    <div class="about-cta-eyebrow">— Drop 003 is live now</div>
+    <h2 class="about-cta-title">
+      STOP<br />READING.<br />
+      <em>START CLAIMING.</em>
+    </h2>
+    <div class="about-cta-actions">
+      <a href="index.html#collection" class="btn-primary">View The Drop</a>
+      <a href="index.html#products" class="btn-ghost">Browse Drop 003</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-final-strip">
+      <span class="ffs-line">Once it's gone, it's gone. No exceptions.</span>
+    </div>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">BAMBUU</div>
+        <p class="footer-tagline">Indian Streetwear. No Compromise.</p>
+        <div class="footer-contact">
+          <a href="https://instagram.com/bambuu.drops" class="footer-contact-row" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span>@bambuu.drops</span>
+          </a>
+          <a href="mailto:drops@bambuu.in" class="footer-contact-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>drops@bambuu.in</span>
+          </a>
+        </div>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Twitter / X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="index.html">All Pieces</a>
+          <a href="index.html#products">Drop 003</a>
+          <a href="index.html#collection">Drop 004</a>
+          <a href="#">Archive</a>
+        </div>
+        <div class="footer-col">
+          <h4>Info</h4>
+          <a href="about.html">About BAMBUU</a>
+          <a href="index.html#sizing">Sizing Guide</a>
+          <a href="#">Care Instructions</a>
+          <a href="about.html#manifesto">Manifesto</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Shipping & Returns</a>
+          <a href="#">Track Order</a>
+          <a href="#">Contact Us</a>
+          <a href="#">FAQs</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BAMBUU STREETWEAR. ALL RIGHTS RESERVED. MADE IN INDIA.</span>
+      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

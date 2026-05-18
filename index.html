@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAMBUU — Indian Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Live Viewer Ticker -->
+  <div class="viewer-ticker" id="viewerTicker">
+    <div class="viewer-left">
+      <span class="viewer-live-dot"></span>
+      <span class="viewer-message" id="viewerMessage">Connecting...</span>
+    </div>
+    <div class="viewer-right">
+      <span class="viewer-warning">10 PIECES. NO RESTOCK. NO EXCEPTIONS.</span>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-track">
+      <span>DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp; EXCLUSIVELY INDIA &nbsp;/&nbsp; DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp; EXCLUSIVELY INDIA &nbsp;/&nbsp; DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <a href="#" class="nav-link">Shop</a>
+      <a href="#" class="nav-link">Drops</a>
+      <a href="#" class="nav-link">Lookbook</a>
+    </div>
+
+    <a href="#" class="brand-logo">BAMBUU</a>
+
+    <div class="nav-countdown" id="navCountdown" aria-label="Next drop countdown">
+      <span class="nav-cd-eyebrow">NEXT DROP</span>
+      <span class="nav-cd-time" id="navCdTime">--:--:--</span>
+    </div>
+
+    <div class="nav-right">
+      <a href="about.html" class="nav-link">About</a>
+      <a href="#" class="nav-link nav-icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </a>
+      <a href="cart.html" class="nav-link nav-icon" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <nav class="mobile-nav">
+      <a href="index.html">Shop</a>
+      <a href="#products">Drops</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="mobile-meta">
+      <span>DROP 003 — LIVE NOW</span>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-text">BAMBUU</div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        <span>Spring / Summer 2026 — Drop 003</span>
+      </div>
+      <h1 class="hero-title">
+        DROP<br />
+        <em>HEAVY.</em><br />
+        MOVE<br />
+        QUIET.
+      </h1>
+      <p class="hero-sub">
+        Oversized fits for the unapologetic.<br />
+        Crafted in India. Worn everywhere.
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">View The Drop</a>
+        <a href="#lookbook" class="btn-ghost">Lookbook</a>
+      </div>
+    </div>
+
+    <div class="hero-sidebar">
+      <div class="hero-tag">
+        <span>SS26</span>
+      </div>
+      <div class="hero-scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+
+    <div class="hero-badge">
+      <div class="badge-ring">
+        <svg viewBox="0 0 200 200" class="badge-svg">
+          <path id="circlePath" d="M 100,100 m -75,0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" fill="none"/>
+          <text>
+            <textPath href="#circlePath">BAMBUU STREETWEAR • LIMITED DROP • INDIA ONLY •&nbsp;</textPath>
+          </text>
+        </svg>
+        <span class="badge-center">003</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker Divider -->
+  <div class="ticker-divider">
+    <div class="ticker-track" id="ticker">
+      <span>OVERSIZED &nbsp;★&nbsp; PREMIUM COTTON &nbsp;★&nbsp; DROP 003 &nbsp;★&nbsp; MADE IN INDIA &nbsp;★&nbsp; LIMITED UNITS &nbsp;★&nbsp; STREETWEAR &nbsp;★&nbsp; OVERSIZED &nbsp;★&nbsp; PREMIUM COTTON &nbsp;★&nbsp; DROP 003 &nbsp;★&nbsp; MADE IN INDIA &nbsp;★&nbsp; LIMITED UNITS &nbsp;★&nbsp; STREETWEAR &nbsp;★&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Countdown to Next Drop -->
+  <section class="countdown-section">
+    <div class="countdown-inner">
+      <div class="countdown-left">
+        <div class="countdown-eyebrow">
+          <span class="cd-dot"></span>
+          DROP 004 — GOES LIVE IN
+        </div>
+        <p class="countdown-sub">Miss this and you miss it forever. No waitlist. No mercy.</p>
+      </div>
+      <div class="countdown-right">
+        <div class="countdown-timer" id="countdownTimer">
+          <div class="cd-unit">
+            <span class="cd-num" id="cdDays">00</span>
+            <span class="cd-label">DAYS</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdHours">00</span>
+            <span class="cd-label">HRS</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdMins">00</span>
+            <span class="cd-label">MIN</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdSecs">00</span>
+            <span class="cd-label">SEC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="products-section" id="products">
+    <div class="section-header">
+      <div class="section-label">— Current Drop</div>
+      <h2 class="section-title">DROP 003</h2>
+      <div class="section-meta">8 Pieces / Limited Run</div>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card large" data-index="1" data-product-id="1">
+        <div class="product-image">
+          <div class="product-placeholder">
+            <img src="https://images.unsplash.com/photo-1532202193792-e95ef22f1bce?w=800&q=80"
+                 alt="VOID OVERSIZED TEE — BAMBUU Drop 003, oversized graphic streetwear tee"
+                 class="product-ph-img" loading="lazy" />
+            <div class="placeholder-inner">
+              <span class="ph-tag">BAMBUU</span>
+              <span class="ph-title">VOID TEE</span>
+              <span class="ph-sub">003-01</span>
+            </div>
+          </div>
+          <div class="product-overlay">
+            <span class="overlay-label">Quick View</span>
+          </div>
+          <div class="extinct-stamp" aria-hidden="true">
+            <div class="stamp-inner">
+              <span class="stamp-text">EXTINCT</span>
+              <div class="stamp-cross"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-number">001</div>
+          <h3 class="product-name">VOID OVERSIZED TEE</h3>
+          <div class="product-details">
+            <span class="product-price">₹6,500</span>
+            <span class="product-size">XS – 3XL</span>
+          </div>
+          <div class="product-colors">
+            <span class="color-dot active" style="background:#0a0a0a" title="Black"></span>
+            <span class="color-dot" style="background:#C0392B" title="Red"></span>
+            <span class="color-dot" style="background:#2C2C2C" title="Charcoal"></span>
+          </div>
+          <div class="scarcity-block">
+            <div class="scarcity-bar"><div class="scarcity-fill"></div></div>
+            <div class="scarcity-label">
+              <span class="scarcity-count"></span>
+              <span class="scarcity-gone">GONE FOREVER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-index="2" data-product-id="2">
+        <div class="product-image">
+          <div class="product-placeholder">
+            <img src="https://images.unsplash.com/photo-1521498542256-5aeb47ba2b36?w=800&q=80"
+                 alt="ANARCHY DROP TEE — BAMBUU Drop 003, white oversized streetwear tee"
+                 class="product-ph-img" loading="lazy" />
+            <div class="placeholder-inner">
+              <span class="ph-tag">BAMBUU</span>
+              <span class="ph-title">ANARCHY</span>
+              <span class="ph-sub">003-02</span>
+            </div>
+          </div>
+          <div class="product-overlay">
+            <span class="overlay-label">Quick View</span>
+          </div>
+          <div class="extinct-stamp" aria-hidden="true">
+            <div class="stamp-inner">
+              <span class="stamp-text">EXTINCT</span>
+              <div class="stamp-cross"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-number">002</div>
+          <h3 class="product-name">ANARCHY DROP TEE</h3>
+          <div class="product-details">
+            <span class="product-price">₹7,200</span>
+            <span class="product-size">S – 2XL</span>
+          </div>
+          <div class="product-colors">
+            <span class="color-dot active" style="background:#f5f5f5" title="White"></span>
+            <span class="color-dot" style="background:#0a0a0a" title="Black"></span>
+          </div>
+          <div class="scarcity-block">
+            <div class="scarcity-bar"><div class="scarcity-fill"></div></div>
+            <div class="scarcity-label">
+              <span class="scarcity-count"></span>
+              <span class="scarcity-gone">GONE FOREVER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-index="3" data-product-id="3">
+        <div class="product-image">
+          <div class="product-placeholder ph-red">
+            <img src="https://images.unsplash.com/photo-1661110546797-d86cc72a2765?w=800&q=80"
+                 alt="CHAOS GRAPHIC TEE — BAMBUU Drop 003, bold graphic oversized tee"
+                 class="product-ph-img" loading="lazy" />
+            <div class="placeholder-inner">
+              <span class="ph-tag">BAMBUU</span>
+              <span class="ph-title">CHAOS</span>
+              <span class="ph-sub">003-03</span>
+            </div>
+          </div>
+          <div class="product-overlay">
+            <span class="overlay-label">Quick View</span>
+          </div>
+          <div class="extinct-stamp" aria-hidden="true">
+            <div class="stamp-inner">
+              <span class="stamp-text">EXTINCT</span>
+              <div class="stamp-cross"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-number">003</div>
+          <h3 class="product-name">CHAOS GRAPHIC TEE</h3>
+          <div class="product-details">
+            <span class="product-price">₹5,800</span>
+            <span class="product-size">XS – 3XL</span>
+          </div>
+          <div class="product-colors">
+            <span class="color-dot active" style="background:#C0392B" title="Red"></span>
+            <span class="color-dot" style="background:#0a0a0a" title="Black"></span>
+          </div>
+          <div class="scarcity-block">
+            <div class="scarcity-bar"><div class="scarcity-fill"></div></div>
+            <div class="scarcity-label">
+              <span class="scarcity-count"></span>
+              <span class="scarcity-gone">GONE FOREVER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-index="4" data-product-id="4">
+        <div class="product-image">
+          <div class="product-placeholder ph-dark">
+            <img src="https://images.unsplash.com/photo-1775979654476-89575df179bd?w=800&q=80"
+                 alt="EXILE LOGO TEE — BAMBUU Drop 003, deep black minimal logo oversized tee"
+                 class="product-ph-img" loading="lazy" />
+            <div class="placeholder-inner">
+              <span class="ph-tag">BAMBUU</span>
+              <span class="ph-title">EXILE</span>
+              <span class="ph-sub">003-04</span>
+            </div>
+          </div>
+          <div class="product-overlay">
+            <span class="overlay-label">Quick View</span>
+          </div>
+          <div class="extinct-stamp" aria-hidden="true">
+            <div class="stamp-inner">
+              <span class="stamp-text">EXTINCT</span>
+              <div class="stamp-cross"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-number">004</div>
+          <h3 class="product-name">EXILE LOGO TEE</h3>
+          <div class="product-details">
+            <span class="product-price">₹9,500</span>
+            <span class="product-size">M – XL</span>
+          </div>
+          <div class="product-colors">
+            <span class="color-dot active" style="background:#1a1a1a" title="Deep Black"></span>
+          </div>
+          <div class="scarcity-block">
+            <div class="scarcity-bar"><div class="scarcity-fill"></div></div>
+            <div class="scarcity-label">
+              <span class="scarcity-count"></span>
+              <span class="scarcity-gone">GONE FOREVER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-index="5" data-product-id="5">
+        <div class="product-image">
+          <div class="product-placeholder">
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&q=80"
+                 alt="RUPTURE HEAVY TEE — BAMBUU Drop 003, heavyweight oversized streetwear tee"
+                 class="product-ph-img" loading="lazy" />
+            <div class="placeholder-inner">
+              <span class="ph-tag">BAMBUU</span>
+              <span class="ph-title">RUPTURE</span>
+              <span class="ph-sub">003-05</span>
+            </div>
+          </div>
+          <div class="product-overlay">
+            <span class="overlay-label">Quick View</span>
+          </div>
+          <div class="extinct-stamp" aria-hidden="true">
+            <div class="stamp-inner">
+              <span class="stamp-text">EXTINCT</span>
+              <div class="stamp-cross"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-number">005</div>
+          <h3 class="product-name">RUPTURE HEAVY TEE</h3>
+          <div class="product-details">
+            <span class="product-price">₹8,000</span>
+            <span class="product-size">S – 3XL</span>
+          </div>
+          <div class="product-colors">
+            <span class="color-dot active" style="background:#0a0a0a" title="Black"></span>
+            <span class="color-dot" style="background:#888" title="Grey"></span>
+          </div>
+          <div class="scarcity-block">
+            <div class="scarcity-bar"><div class="scarcity-fill"></div></div>
+            <div class="scarcity-label">
+              <span class="scarcity-count"></span>
+              <span class="scarcity-gone">GONE FOREVER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card large" data-index="6" data-product-id="6">
+        <div class="product-image">
+          <div class="product-placeholder ph-accent">
+            <img src="https://images.unsplash.com/photo-1622445275992-e7efb32d2257?w=1200&q=80"
+                 alt="SACRED STATEMENT TEE — BAMBUU Drop 003, bold red statement oversized tee"
+                 class="product-ph-img" loading="lazy" />
+            <div class="placeholder-inner">
+              <span class="ph-tag">BAMBUU</span>
+              <span class="ph-title">SACRED</span>
+              <span class="ph-sub">003-06</span>
+            </div>
+          </div>
+          <div class="product-overlay">
+            <span class="overlay-label">Quick View</span>
+          </div>
+          <div class="extinct-stamp" aria-hidden="true">
+            <div class="stamp-inner">
+              <span class="stamp-text">EXTINCT</span>
+              <div class="stamp-cross"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-number">006</div>
+          <h3 class="product-name">SACRED STATEMENT TEE</h3>
+          <div class="product-details">
+            <span class="product-price">₹10,000</span>
+            <span class="product-size">XS – 2XL</span>
+          </div>
+          <div class="product-colors">
+            <span class="color-dot active" style="background:#C0392B" title="Kala Red"></span>
+            <span class="color-dot" style="background:#f5f5f5" title="White"></span>
+          </div>
+          <div class="scarcity-block">
+            <div class="scarcity-bar"><div class="scarcity-fill"></div></div>
+            <div class="scarcity-label">
+              <span class="scarcity-count"></span>
+              <span class="scarcity-gone">GONE FOREVER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="products-footer">
+      <a href="#" class="btn-outline">View All Pieces →</a>
+    </div>
+  </section>
+
+  <!-- Editorial Strip -->
+  <section class="editorial-strip">
+    <div class="editorial-left">
+      <div class="editorial-number">003</div>
+    </div>
+    <div class="editorial-center">
+      <blockquote class="editorial-quote">
+        "Not for everyone.<br/>Built for the real ones."
+      </blockquote>
+      <p class="editorial-body">
+        BAMBUU is a statement. Every thread sourced. Every cut deliberate.
+        We don't do restocks. We don't do basics. We do drops.
+      </p>
+    </div>
+    <div class="editorial-right">
+      <div class="editorial-stat"><span>280</span><small>GSM Cotton</small></div>
+      <div class="editorial-stat"><span>100%</span><small>Made In India</small></div>
+      <div class="editorial-stat"><span>8</span><small>Pieces Per Drop</small></div>
+    </div>
+  </section>
+
+  <!-- THE PIECES — Featured 2x2 Product Grid -->
+  <section class="pieces-section" id="collection">
+    <div class="pieces-header">
+      <div class="pieces-header-left">
+        <div class="section-label">— The Pieces</div>
+        <h2 class="pieces-title">CLAIM<br /><em>YOURS</em></h2>
+      </div>
+      <div class="pieces-header-right">
+        <p class="pieces-intro">
+          Four designs. Ten units each. Worldwide. Forever.<br />
+          No restock. No second chance. No exceptions.
+        </p>
+        <div class="pieces-rule">
+          <span>10 PIECES</span>
+          <span class="rule-sep">/</span>
+          <span>WORLDWIDE</span>
+          <span class="rule-sep">/</span>
+          <span>NO RESTOCK</span>
+          <span class="rule-sep">/</span>
+          <span>FOREVER</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pieces-grid">
+
+      <!-- PIECE 1 — VOID DROP 001 -->
+      <article class="piece-card" data-product-id="7">
+        <div class="piece-image">
+          <img src="https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=800"
+               alt="VOID DROP 001 — BAMBUU Oversized Tee" loading="lazy" />
+          <div class="piece-img-overlay"></div>
+          <div class="piece-tag">DROP 001</div>
+          <div class="scarcity-pill" id="pill-7">
+            <span class="pill-dot"></span>
+            <span class="pill-text">4 OF 10</span>
+          </div>
+        </div>
+        <div class="piece-body">
+          <div class="piece-top">
+            <h3 class="piece-name">VOID DROP 001</h3>
+            <span class="piece-price">₹7,500</span>
+          </div>
+          <p class="piece-desc">Some things are meant to be worn once. This isn't one of them.</p>
+          <div class="piece-scarcity" data-product-id="7">
+            <div class="piece-scarcity-bar"><div class="piece-scarcity-fill"></div></div>
+            <div class="piece-scarcity-label">
+              <span class="piece-count"></span>
+              <span class="piece-gone">GONE FOREVER</span>
+            </div>
+          </div>
+          <button class="claim-btn" data-product-id="7" data-product-name="VOID DROP 001" data-product-price="₹7,500">
+            <span class="claim-btn-text">CLAIM YOURS</span>
+            <span class="claim-btn-arrow">→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- PIECE 2 — GHOST DROP 002 -->
+      <article class="piece-card" data-product-id="8">
+        <div class="piece-image">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"
+               alt="GHOST DROP 002 — BAMBUU Oversized Tee" loading="lazy" />
+          <div class="piece-img-overlay"></div>
+          <div class="piece-tag">DROP 002</div>
+          <div class="scarcity-pill" id="pill-8">
+            <span class="pill-dot"></span>
+            <span class="pill-text">2 OF 10</span>
+          </div>
+        </div>
+        <div class="piece-body">
+          <div class="piece-top">
+            <h3 class="piece-name">GHOST DROP 002</h3>
+            <span class="piece-price">₹6,000</span>
+          </div>
+          <p class="piece-desc">What you put out comes back. Wear the consequence.</p>
+          <div class="piece-scarcity" data-product-id="8">
+            <div class="piece-scarcity-bar"><div class="piece-scarcity-fill"></div></div>
+            <div class="piece-scarcity-label">
+              <span class="piece-count"></span>
+              <span class="piece-gone">GONE FOREVER</span>
+            </div>
+          </div>
+          <button class="claim-btn" data-product-id="8" data-product-name="GHOST DROP 002" data-product-price="₹6,000">
+            <span class="claim-btn-text">CLAIM YOURS</span>
+            <span class="claim-btn-arrow">→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- PIECE 3 — STATIC DROP 003 -->
+      <article class="piece-card" data-product-id="9">
+        <div class="piece-image">
+          <img src="https://images.unsplash.com/photo-1775234576197-b916f4115679?w=800"
+               alt="STATIC DROP 003 — BAMBUU Oversized Tee" loading="lazy" />
+          <div class="piece-img-overlay"></div>
+          <div class="piece-tag">DROP 003</div>
+          <div class="scarcity-pill" id="pill-9">
+            <span class="pill-dot"></span>
+            <span class="pill-text">6 OF 10</span>
+          </div>
+        </div>
+        <div class="piece-body">
+          <div class="piece-top">
+            <h3 class="piece-name">STATIC DROP 003</h3>
+            <span class="piece-price">₹9,500</span>
+          </div>
+          <p class="piece-desc">Ancient code. No translation. You either know or you don't.</p>
+          <div class="piece-scarcity" data-product-id="9">
+            <div class="piece-scarcity-bar"><div class="piece-scarcity-fill"></div></div>
+            <div class="piece-scarcity-label">
+              <span class="piece-count"></span>
+              <span class="piece-gone">GONE FOREVER</span>
+            </div>
+          </div>
+          <button class="claim-btn" data-product-id="9" data-product-name="STATIC DROP 003" data-product-price="₹9,500">
+            <span class="claim-btn-text">CLAIM YOURS</span>
+            <span class="claim-btn-arrow">→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- PIECE 4 — NOIR DROP 004 -->
+      <article class="piece-card" data-product-id="10">
+        <div class="piece-image">
+          <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=800"
+               alt="NOIR DROP 004 — BAMBUU Oversized Tee" loading="lazy" />
+          <div class="piece-img-overlay"></div>
+          <div class="piece-tag">DROP 004</div>
+          <div class="scarcity-pill" id="pill-10">
+            <span class="pill-dot"></span>
+            <span class="pill-text">1 OF 10</span>
+          </div>
+        </div>
+        <div class="piece-body">
+          <div class="piece-top">
+            <h3 class="piece-name">NOIR DROP 004</h3>
+            <span class="piece-price">₹8,000</span>
+          </div>
+          <p class="piece-desc">The last one to own this will be the only one who ever did.</p>
+          <div class="piece-scarcity" data-product-id="10">
+            <div class="piece-scarcity-bar"><div class="piece-scarcity-fill"></div></div>
+            <div class="piece-scarcity-label">
+              <span class="piece-count"></span>
+              <span class="piece-gone">GONE FOREVER</span>
+            </div>
+          </div>
+          <button class="claim-btn" data-product-id="10" data-product-name="NOIR DROP 004" data-product-price="₹8,000">
+            <span class="claim-btn-text">CLAIM YOURS</span>
+            <span class="claim-btn-arrow">→</span>
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Claim Modal -->
+  <div class="modal-backdrop" id="claimModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalProductName" hidden>
+    <div class="claim-modal" id="claimModal">
+
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- Default form state -->
+      <div class="modal-form-state" id="modalFormState">
+        <div class="modal-header">
+          <div class="modal-eyebrow">
+            <span class="modal-dot"></span>
+            BAMBUU DROP 004 — WAITLIST
+          </div>
+          <h2 class="modal-product-name" id="modalProductName">OBLIVION</h2>
+          <div class="modal-product-price" id="modalProductPrice">₹7,500</div>
+          <p class="modal-warning">
+            You are about to register for one of <strong>10 pieces ever made</strong>.<br />
+            This design will never be restocked. Not now. Not ever.
+          </p>
+        </div>
+
+        <div class="modal-scarcity-strip" id="modalScarcityStrip">
+          <div class="modal-scarcity-bar"><div class="modal-scarcity-fill" id="modalScarcityFill"></div></div>
+          <span class="modal-scarcity-text" id="modalScarcityText"></span>
+        </div>
+
+        <form class="modal-form" id="claimForm" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="claimEmail">Email Address</label>
+            <input
+              type="email"
+              id="claimEmail"
+              name="email"
+              class="form-input"
+              placeholder="you@domain.com"
+              required
+              autocomplete="email"
+            />
+            <span class="form-error" id="emailError">Enter a valid email address.</span>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="claimPhone">Phone Number</label>
+            <div class="phone-wrap">
+              <span class="phone-prefix">+91</span>
+              <input
+                type="tel"
+                id="claimPhone"
+                name="phone"
+                class="form-input phone-input"
+                placeholder="98765 43210"
+                required
+                maxlength="10"
+                pattern="[0-9]{10}"
+                autocomplete="tel"
+              />
+            </div>
+            <span class="form-error" id="phoneError">Enter a valid 10-digit Indian mobile number.</span>
+          </div>
+          <p class="form-note">No spam. No marketing. One notification when your claim is ready.</p>
+          <button type="submit" class="modal-submit-btn" id="modalSubmitBtn">
+            <span>REGISTER MY CLAIM</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Success state -->
+      <div class="modal-success-state" id="modalSuccessState" hidden>
+        <div class="success-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 class="success-title">CLAIM REGISTERED.</h2>
+        <p class="success-product" id="successProductName"></p>
+        <p class="success-body">
+          You're in the queue. When it's your turn, we'll reach out — once.<br />
+          If you miss that message, your spot goes to the next person.
+        </p>
+        <div class="success-rule">NO SECOND CHANCES. NO EXCEPTIONS.</div>
+        <button class="modal-close-after-btn" id="modalCloseAfterBtn">CLOSE</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lookbook Section -->
+  <section class="lookbook-section" id="lookbook">
+    <div class="section-header">
+      <div class="section-label">— Visual Identity</div>
+      <h2 class="section-title">LOOKBOOK SS26</h2>
+    </div>
+
+    <div class="lookbook-grid">
+      <div class="look-item look-tall">
+        <div class="look-img look-placeholder lk-1">
+          <img src="https://images.unsplash.com/photo-1589902860314-e910697dea18?w=800&q=80"
+               alt="Look 01 — The Void, BAMBUU SS26 editorial streetwear portrait"
+               class="look-ph-img" loading="lazy" />
+          <div class="look-text">
+            <span>LOOK 01</span>
+            <span>THE VOID</span>
+          </div>
+        </div>
+      </div>
+      <div class="look-item">
+        <div class="look-img look-placeholder lk-2">
+          <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=800&q=80"
+               alt="Look 02 — Chaos, BAMBUU SS26 urban lifestyle streetwear shot"
+               class="look-ph-img" loading="lazy" />
+          <div class="look-text">
+            <span>LOOK 02</span>
+            <span>CHAOS</span>
+          </div>
+        </div>
+      </div>
+      <div class="look-item">
+        <div class="look-img look-placeholder lk-3">
+          <img src="https://images.unsplash.com/photo-1775234576241-54cbf57ffd74?w=800&q=80"
+               alt="Look 03 — Rupture, BAMBUU SS26 close-up oversized tee detail shot"
+               class="look-ph-img" loading="lazy" />
+          <div class="look-text">
+            <span>LOOK 03</span>
+            <span>RUPTURE</span>
+          </div>
+        </div>
+      </div>
+      <div class="look-item look-wide">
+        <div class="look-img look-placeholder lk-4">
+          <img src="https://images.unsplash.com/photo-1775234576215-4374ffe00b36?w=1400&q=80"
+               alt="Look 04 — Sacred, BAMBUU SS26 wide editorial fashion statement"
+               class="look-ph-img" loading="lazy" />
+          <div class="look-text">
+            <span>LOOK 04</span>
+            <span>SACRED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Statement -->
+  <section class="brand-statement">
+    <div class="statement-inner">
+      <div class="statement-line">
+        <span class="statement-word">WEAR</span>
+        <span class="statement-accent">YOUR</span>
+        <span class="statement-word">TRUTH</span>
+      </div>
+      <p class="statement-sub">
+        BAMBUU is relentless — strong, fast, and impossible to stop once it's moving.<br />
+        Each piece is a drop, not a collection. Drop or miss.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHY ONLY 10? Manifesto -->
+  <section class="manifesto-section">
+    <div class="manifesto-inner">
+
+      <div class="manifesto-top">
+        <div class="manifesto-label">
+          <span class="manifesto-label-line"></span>
+          <span>The BAMBUU Philosophy</span>
+        </div>
+        <div class="manifesto-drop-count">
+          <span>003</span>
+          <small>Drops Released</small>
+        </div>
+      </div>
+
+      <h2 class="manifesto-headline">
+        WHY<br />ONLY<br /><em>10?</em>
+      </h2>
+
+      <div class="manifesto-body-wrap">
+        <div class="manifesto-rule-line"></div>
+        <div class="manifesto-body">
+
+          <p class="manifesto-lead">
+            We don't do reruns.<br />
+            We don't chase trends.<br />
+            We don't care what's selling.
+          </p>
+
+          <div class="manifesto-divider"></div>
+
+          <p class="manifesto-text">
+            Ten pieces. One design. Every unit is numbered. Every owner is the last owner that design will ever have. There is no second batch coming. There is no waiting list that saves you. When the tenth piece leaves, that design exits the world completely — and it takes its number with it.
+          </p>
+
+          <p class="manifesto-text">
+            This isn't a limited edition. Limited editions get reprinted when the brand needs cash. This is a finite object. Like a painting. Like a first pressing. Like a moment you either caught or you didn't.
+          </p>
+
+          <div class="manifesto-pull">
+            "You either own a piece of history<br />
+            or you don't. There is no middle."
+          </div>
+
+          <p class="manifesto-text">
+            We built BAMBUU because we were tired of brands faking scarcity while quietly restocking at 2 AM. So we locked it permanently into the model: 10 units, one run, no exceptions. Not even for us.
+          </p>
+
+          <p class="manifesto-text manifesto-close">
+            That's the deal. Take it or watch someone else take it.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="manifesto-footer">
+        <div class="manifesto-stat">
+          <span>10</span>
+          <small>Pieces per design. Globally. Forever.</small>
+        </div>
+        <div class="manifesto-stat">
+          <span>0</span>
+          <small>Restocks. Ever. Not a single one.</small>
+        </div>
+        <div class="manifesto-stat">
+          <span>∞</span>
+          <small>Years before you see it again. Because you won't.</small>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sizing Guide -->
+  <section class="sizing-section">
+    <div class="sizing-inner">
+      <div class="sizing-left">
+        <div class="section-label">— Fit Guide</div>
+        <h2 class="sizing-title">WE GO<br/>HEAVY.</h2>
+        <p class="sizing-desc">
+          BAMBUU oversized tees are built with 280GSM premium combed cotton.
+          Boxy, dropped shoulders, extended length. Size down if you prefer
+          a structured fit.
+        </p>
+        <a href="#" class="btn-ghost-red">Full Size Chart →</a>
+      </div>
+      <div class="sizing-right">
+        <div class="sizing-table">
+          <div class="size-row header">
+            <span>SIZE</span><span>CHEST</span><span>LENGTH</span><span>SHOULDER</span>
+          </div>
+          <div class="size-row">
+            <span>XS</span><span>48"</span><span>28"</span><span>22"</span>
+          </div>
+          <div class="size-row">
+            <span>S</span><span>50"</span><span>29"</span><span>23"</span>
+          </div>
+          <div class="size-row">
+            <span>M</span><span>52"</span><span>30"</span><span>24"</span>
+          </div>
+          <div class="size-row">
+            <span>L</span><span>54"</span><span>31"</span><span>25"</span>
+          </div>
+          <div class="size-row">
+            <span>XL</span><span>56"</span><span>32"</span><span>26"</span>
+          </div>
+          <div class="size-row">
+            <span>2XL</span><span>58"</span><span>33"</span><span>27"</span>
+          </div>
+          <div class="size-row">
+            <span>3XL</span><span>60"</span><span>34"</span><span>28"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Previous Drops — Extinct Archive -->
+  <section class="archive-section">
+    <div class="archive-header">
+      <div class="archive-header-left">
+        <div class="section-label">— Proof of Scarcity</div>
+        <h2 class="archive-title">PREVIOUS<br />DROPS</h2>
+      </div>
+      <div class="archive-header-right">
+        <p class="archive-intro">
+          These designs no longer exist in the world.<br />
+          Not in warehouses. Not in storage. Not anywhere.<br />
+          All 10 units of each were claimed. The design was retired permanently.
+        </p>
+        <div class="archive-final-word">THIS IS WHAT GONE LOOKS LIKE.</div>
+      </div>
+    </div>
+
+    <div class="archive-grid">
+
+      <!-- Extinct 1 — DROP 001 / WRAITH -->
+      <div class="archive-card">
+        <div class="archive-image">
+          <img src="https://images.unsplash.com/photo-1775234576198-a1c680241c07?w=800"
+               alt="WRAITH — BAMBUU DROP 001 (Extinct)" loading="lazy"
+               class="archive-img" />
+          <div class="archive-stamp">
+            <div class="archive-stamp-ring">
+              <span>EXTINCT</span>
+              <div class="archive-stamp-cross"></div>
+            </div>
+          </div>
+          <div class="archive-overlay"></div>
+        </div>
+        <div class="archive-info">
+          <div class="archive-top-row">
+            <span class="archive-drop-num">DROP 001</span>
+            <span class="archive-status">EXTINCT</span>
+          </div>
+          <h3 class="archive-name">WRAITH</h3>
+          <div class="archive-meta-row">
+            <span class="archive-price">₹5,500</span>
+            <span class="archive-units">10 / 10 CLAIMED</span>
+          </div>
+          <div class="archive-date-wrap">
+            <span class="archive-date-label">Disappeared</span>
+            <span class="archive-date">14 March 2025 — 11:47 AM</span>
+          </div>
+          <p class="archive-epitaph">Went in 38 minutes. 6 people missed it by seconds.</p>
+        </div>
+      </div>
+
+      <!-- Extinct 2 — DROP 001 / TYRANT -->
+      <div class="archive-card">
+        <div class="archive-image">
+          <img src="https://images.unsplash.com/photo-1775234576239-1dccd15d469f?w=800"
+               alt="TYRANT — BAMBUU DROP 001 (Extinct)" loading="lazy"
+               class="archive-img" />
+          <div class="archive-stamp">
+            <div class="archive-stamp-ring">
+              <span>EXTINCT</span>
+              <div class="archive-stamp-cross"></div>
+            </div>
+          </div>
+          <div class="archive-overlay"></div>
+        </div>
+        <div class="archive-info">
+          <div class="archive-top-row">
+            <span class="archive-drop-num">DROP 001</span>
+            <span class="archive-status">EXTINCT</span>
+          </div>
+          <h3 class="archive-name">TYRANT</h3>
+          <div class="archive-meta-row">
+            <span class="archive-price">₹7,000</span>
+            <span class="archive-units">10 / 10 CLAIMED</span>
+          </div>
+          <div class="archive-date-wrap">
+            <span class="archive-date-label">Disappeared</span>
+            <span class="archive-date">14 March 2025 — 2:09 PM</span>
+          </div>
+          <p class="archive-epitaph">The most viewed design in DROP 001. All 10 gone by afternoon.</p>
+        </div>
+      </div>
+
+      <!-- Extinct 3 — DROP 002 / SHADOW SUTRA -->
+      <div class="archive-card">
+        <div class="archive-image">
+          <img src="https://images.unsplash.com/photo-1661110546797-d86cc72a2765?w=800"
+               alt="SHADOW SUTRA — BAMBUU DROP 002 (Extinct)" loading="lazy"
+               class="archive-img" />
+          <div class="archive-stamp">
+            <div class="archive-stamp-ring">
+              <span>EXTINCT</span>
+              <div class="archive-stamp-cross"></div>
+            </div>
+          </div>
+          <div class="archive-overlay"></div>
+        </div>
+        <div class="archive-info">
+          <div class="archive-top-row">
+            <span class="archive-drop-num">DROP 002</span>
+            <span class="archive-status">EXTINCT</span>
+          </div>
+          <h3 class="archive-name">SHADOW SUTRA</h3>
+          <div class="archive-meta-row">
+            <span class="archive-price">₹8,000</span>
+            <span class="archive-units">10 / 10 CLAIMED</span>
+          </div>
+          <div class="archive-date-wrap">
+            <span class="archive-date-label">Disappeared</span>
+            <span class="archive-date">19 January 2026 — 9:22 AM</span>
+          </div>
+          <p class="archive-epitaph">Claimed across 7 cities in under 2 hours. No unit left India.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="archive-footer">
+      <div class="archive-footer-text">
+        <span class="af-count">28</span>
+        <span class="af-label">designs retired permanently across all drops.</span>
+      </div>
+      <a href="#" class="btn-outline">View Full Archive →</a>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="newsletter-inner">
+      <div class="nl-eyebrow">— Get Early Access</div>
+      <h2 class="nl-title">DROP ALERTS.<br/>NOTHING ELSE.</h2>
+      <p class="nl-sub">No spam. Just drop notifications before anyone else.</p>
+      <form class="nl-form" id="nlForm">
+        <input type="email" class="nl-input" placeholder="your@email.com" required />
+        <button type="submit" class="nl-submit">NOTIFY ME</button>
+      </form>
+      <div class="nl-confirm" id="nlConfirm">You're in. Watch your inbox.</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <!-- Final word strip -->
+    <div class="footer-final-strip">
+      <span class="ffs-line">Once it's gone, it's gone. No exceptions.</span>
+    </div>
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">BAMBUU</div>
+        <p class="footer-tagline">Indian Streetwear. No Compromise.</p>
+
+        <div class="footer-contact">
+          <a href="https://instagram.com/bambuu.drops" class="footer-contact-row" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span>@bambuu.drops</span>
+          </a>
+          <a href="mailto:drops@bambuu.in" class="footer-contact-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>drops@bambuu.in</span>
+          </a>
+        </div>
+
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Twitter / X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#">All Pieces</a>
+          <a href="#">Drop 003</a>
+          <a href="#">Drop 004</a>
+          <a href="#">Archive</a>
+          <a href="#">Lookbook</a>
+        </div>
+        <div class="footer-col">
+          <h4>Info</h4>
+          <a href="#">About BAMBUU</a>
+          <a href="#">Sizing Guide</a>
+          <a href="#">Care Instructions</a>
+          <a href="#">Sustainability</a>
+          <a href="#">Manifesto</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Shipping & Returns</a>
+          <a href="#">Track Order</a>
+          <a href="#">Contact Us</a>
+          <a href="#">FAQs</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 BAMBUU STREETWEAR. ALL RIGHTS RESERVED. MADE IN INDIA.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Activity Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

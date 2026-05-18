@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOID DROP 001 — BAMBUU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ===== PRODUCT DETAIL PAGE ===== */
+    .pd-shell {
+      min-height: 100vh;
+      padding: 48px 60px 100px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white-faint);
+      margin-bottom: 40px;
+    }
+    .breadcrumb a { color: var(--white-faint); transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--white-dim); }
+    .breadcrumb span { color: var(--white-dim); }
+    .breadcrumb-sep { color: var(--white-faint); }
+
+    /* Layout */
+    .pd-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* ── Image Panel ── */
+    .pd-gallery {
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
+    }
+    .pd-main-img {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--black-mid);
+    }
+    .pd-main-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .pd-img-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 3;
+      background: rgba(0,0,0,0.82);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(6px);
+      padding: 5px 12px;
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .pd-scarcity-pill {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0,0,0,0.85);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(6px);
+      padding: 7px 14px 7px 10px;
+      border-radius: 2px;
+    }
+    .pd-pill-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34,197,94,0.5);
+      animation: livePulse 1.8s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .pd-pill-dot.critical { background: var(--accent); box-shadow: 0 0 0 0 rgba(192,57,43,0.5); }
+    .pd-pill-text {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    /* ── Info Panel ── */
+    .pd-info {}
+    .pd-drop-badge {
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .pd-name {
+      font-family: var(--font-head);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .pd-price {
+      font-family: var(--font-head);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .pd-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      font-size: 12px;
+      color: var(--white-dim);
+      font-family: var(--font-head);
+    }
+    .pd-meta-dot { width: 4px; height: 4px; background: var(--white-faint); border-radius: 50%; }
+    .pd-divider { border: none; border-top: 1px solid var(--black-light); margin: 28px 0; }
+
+    /* Description */
+    .pd-desc {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    /* Size selector */
+    .pd-section-label {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-bottom: 12px;
+    }
+    .pd-size-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .pd-size-btn {
+      width: 52px;
+      height: 48px;
+      background: transparent;
+      border: 1px solid var(--black-light);
+      color: var(--white-dim);
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pd-size-btn:hover { border-color: var(--white-dim); color: var(--white); }
+    .pd-size-btn.selected {
+      border-color: var(--white);
+      background: var(--white);
+      color: var(--black);
+    }
+    .pd-size-error {
+      font-family: var(--font-head);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-top: -20px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .pd-size-error.show { display: block; }
+
+    /* Scarcity bar */
+    .pd-scarcity-bar-wrap { margin-bottom: 32px; }
+    .pd-scarcity-bar {
+      height: 2px;
+      background: var(--black-light);
+      width: 100%;
+      margin-bottom: 8px;
+    }
+    .pd-scarcity-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.6s ease;
+    }
+    .pd-scarcity-text {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .pd-scarcity-text.safe   { color: #22c55e; }
+    .pd-scarcity-text.mid    { color: #f59e0b; }
+    .pd-scarcity-text.urgent { color: var(--accent); }
+
+    /* Actions */
+    .pd-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .pd-add-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 18px 24px;
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .pd-add-btn:hover { background: #ddd; }
+    .pd-add-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pd-claim-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid var(--black-light);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .pd-claim-btn:hover { border-color: var(--white-dim); }
+
+    /* Details accordion */
+    .pd-accordion {
+      border-top: 1px solid var(--black-light);
+    }
+    .pd-accordion-item {
+      border-bottom: 1px solid var(--black-light);
+    }
+    .pd-accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      transition: color 0.2s;
+      text-align: left;
+    }
+    .pd-accordion-trigger:hover { color: var(--white); }
+    .pd-accordion-trigger.open { color: var(--white); }
+    .pd-accordion-icon {
+      font-size: 18px;
+      line-height: 1;
+      color: var(--white-faint);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .pd-accordion-trigger.open .pd-accordion-icon { transform: rotate(45deg); color: var(--accent); }
+    .pd-accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .pd-accordion-body.open { max-height: 400px; }
+    .pd-accordion-content {
+      padding: 0 0 20px;
+      font-size: 13px;
+      color: var(--white-dim);
+      line-height: 1.75;
+    }
+    .pd-accordion-content ul { padding-left: 18px; }
+    .pd-accordion-content li { margin-bottom: 4px; }
+
+    /* Success add-to-cart flash */
+    .pd-added-flash {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.25);
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #22c55e;
+    }
+    .pd-added-flash.show { display: flex; }
+
+    @media (max-width: 1023px) {
+      .pd-shell { padding: 40px 32px 80px; }
+      .pd-layout { grid-template-columns: 1fr; gap: 40px; }
+      .pd-gallery { position: static; }
+    }
+    @media (max-width: 767px) {
+      .pd-shell { padding: 24px 20px 60px; }
+      .pd-name { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Viewer Ticker -->
+  <div class="viewer-ticker" id="viewerTicker">
+    <div class="viewer-left">
+      <span class="viewer-live-dot"></span>
+      <span class="viewer-message" id="viewerMessage">Connecting...</span>
+    </div>
+    <div class="viewer-right">
+      <span class="viewer-warning">10 PIECES. NO RESTOCK. NO EXCEPTIONS.</span>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-track">
+      <span>DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp; EXCLUSIVELY INDIA &nbsp;/&nbsp; DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp; EXCLUSIVELY INDIA &nbsp;/&nbsp; DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="nav-link">Shop</a>
+      <a href="index.html#products" class="nav-link">Drops</a>
+      <a href="index.html#lookbook" class="nav-link">Lookbook</a>
+    </div>
+    <a href="index.html" class="brand-logo">BAMBUU</a>
+    <div class="nav-countdown" id="navCountdown" aria-label="Next drop countdown">
+      <span class="nav-cd-eyebrow">NEXT DROP</span>
+      <span class="nav-cd-time" id="navCdTime">--:--:--</span>
+    </div>
+    <div class="nav-right">
+      <a href="about.html" class="nav-link">About</a>
+      <a href="#" class="nav-link nav-icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </a>
+      <a href="cart.html" class="nav-link nav-icon" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <nav class="mobile-nav">
+      <a href="index.html">Shop</a>
+      <a href="index.html#products">Drops</a>
+      <a href="index.html#lookbook">Lookbook</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="mobile-meta"><span>DROP 003 — LIVE NOW</span></div>
+  </div>
+
+  <!-- Product Detail -->
+  <main class="pd-shell">
+
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="index.html#collection">The Pieces</a>
+      <span class="breadcrumb-sep">/</span>
+      <span id="bcProduct">VOID DROP 001</span>
+    </div>
+
+    <div class="pd-layout">
+
+      <!-- Left: Gallery -->
+      <div class="pd-gallery">
+        <div class="pd-main-img">
+          <img id="pdMainImg" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1000&q=80" alt="VOID DROP 001 — BAMBUU Oversized Tee" />
+          <div class="pd-img-badge" id="pdDropBadge">DROP 004</div>
+          <div class="pd-scarcity-pill" id="pdScarcityPill">
+            <span class="pd-pill-dot" id="pdPillDot"></span>
+            <span class="pd-pill-text" id="pdPillText">4 OF 10 REMAINING</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Info -->
+      <div class="pd-info">
+        <div class="pd-drop-badge" id="pdDropLabel">DROP 004 — 004-01</div>
+        <h1 class="pd-name" id="pdName">VOID DROP 001</h1>
+        <div class="pd-price" id="pdPrice">₹7,500</div>
+
+        <div class="pd-meta">
+          <span>280 GSM Cotton</span>
+          <span class="pd-meta-dot"></span>
+          <span>Made In India</span>
+          <span class="pd-meta-dot"></span>
+          <span>Oversized Fit</span>
+        </div>
+
+        <hr class="pd-divider" />
+
+        <p class="pd-desc" id="pdDesc">
+          Some things are meant to be worn once. This isn't one of them.
+          The VOID DROP 001 is cut from 280GSM premium combed cotton — boxy, deliberate,
+          built to outlast every trend you've ever chased. Ten pieces exist worldwide.
+          You're looking at one of them.
+        </p>
+
+        <!-- Size selector -->
+        <div class="pd-section-label">Select Size</div>
+        <div class="pd-size-grid" id="pdSizeGrid"></div>
+        <div class="pd-size-error" id="pdSizeError">Select a size to continue.</div>
+
+        <!-- Scarcity bar -->
+        <div class="pd-scarcity-bar-wrap">
+          <div class="pd-scarcity-bar">
+            <div class="pd-scarcity-fill" id="pdScarcityFill" style="width:60%"></div>
+          </div>
+          <span class="pd-scarcity-text urgent" id="pdScarcityText">4 OF 10 REMAINING — ALMOST GONE</span>
+        </div>
+
+        <!-- Add to cart success flash -->
+        <div class="pd-added-flash" id="pdAddedFlash">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Added to cart &nbsp;·&nbsp; <a href="cart.html" style="color:inherit;text-decoration:underline;">View Cart</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="pd-actions">
+          <button class="pd-add-btn" id="pdAddBtn">
+            <span>Add to Cart</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </button>
+          <button class="pd-claim-btn" id="pdClaimBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            Claim Your Unit (Waitlist)
+          </button>
+        </div>
+
+        <!-- Accordion -->
+        <div class="pd-accordion">
+
+          <div class="pd-accordion-item">
+            <button class="pd-accordion-trigger" data-target="acc-material">
+              Material & Construction
+              <span class="pd-accordion-icon">+</span>
+            </button>
+            <div class="pd-accordion-body" id="acc-material">
+              <div class="pd-accordion-content">
+                <ul>
+                  <li>280 GSM premium combed cotton</li>
+                  <li>Boxy oversized silhouette — 4" drop shoulder</li>
+                  <li>Extended back hem for layered styling</li>
+                  <li>Ribbed collar, reinforced stitching throughout</li>
+                  <li>Preshrunk — no shrinkage after wash</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="pd-accordion-item">
+            <button class="pd-accordion-trigger" data-target="acc-fit">
+              Fit & Sizing
+              <span class="pd-accordion-icon">+</span>
+            </button>
+            <div class="pd-accordion-body" id="acc-fit">
+              <div class="pd-accordion-content">
+                <p>All BAMBUU pieces are cut oversized. If you prefer a structured fit, size down by one. Our XL measures 56" chest, 32" length, 26" shoulder. Full size chart on the <a href="index.html#sizing" style="color:var(--accent)">sizing guide</a>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pd-accordion-item">
+            <button class="pd-accordion-trigger" data-target="acc-care">
+              Care Instructions
+              <span class="pd-accordion-icon">+</span>
+            </button>
+            <div class="pd-accordion-body" id="acc-care">
+              <div class="pd-accordion-content">
+                <ul>
+                  <li>Cold wash, inside out — preserve the graphic</li>
+                  <li>Do not tumble dry — hang dry only</li>
+                  <li>Do not bleach or iron directly on print</li>
+                  <li>Dry clean not recommended</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="pd-accordion-item">
+            <button class="pd-accordion-trigger" data-target="acc-shipping">
+              Shipping & Returns
+              <span class="pd-accordion-icon">+</span>
+            </button>
+            <div class="pd-accordion-body" id="acc-shipping">
+              <div class="pd-accordion-content">
+                <ul>
+                  <li>India-only shipping — no international orders</li>
+                  <li>Free shipping above ₹7,000</li>
+                  <li>Delivered in 5–8 business days</li>
+                  <li>No returns on limited pieces — all sales final</li>
+                  <li>Exchange within 48 hours for size only (subject to availability)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /accordion -->
+
+      </div><!-- /pd-info -->
+    </div><!-- /pd-layout -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-final-strip">
+      <span class="ffs-line">Once it's gone, it's gone. No exceptions.</span>
+    </div>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">BAMBUU</div>
+        <p class="footer-tagline">Indian Streetwear. No Compromise.</p>
+        <div class="footer-contact">
+          <a href="https://instagram.com/bambuu.drops" class="footer-contact-row" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span>@bambuu.drops</span>
+          </a>
+          <a href="mailto:drops@bambuu.in" class="footer-contact-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>drops@bambuu.in</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Shop</h4><a href="index.html">All Pieces</a><a href="index.html#collection">The Pieces</a></div>
+        <div class="footer-col"><h4>Info</h4><a href="about.html">About BAMBUU</a><a href="index.html#sizing">Sizing Guide</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="#">Shipping & Returns</a><a href="#">Contact Us</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BAMBUU STREETWEAR. ALL RIGHTS RESERVED. MADE IN INDIA.</span>
+      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      // ── Load product from URL param (default: id=7) ──
+      const params    = new URLSearchParams(window.location.search);
+      const productId = parseInt(params.get('id') || '7', 10);
+      const inv       = INVENTORY[productId];
+      const meta      = PRODUCT_META[productId];
+
+      if (!inv || !meta) {
+        document.querySelector('.pd-layout').innerHTML =
+          '<p style="color:var(--white-dim);padding:60px 0">Product not found.</p>';
+        return;
+      }
+
+      // ── Populate static elements ──
+      document.title = inv.name + ' — BAMBUU';
+      document.getElementById('bcProduct').textContent  = inv.name;
+      document.getElementById('pdName').textContent     = inv.name;
+      document.getElementById('pdPrice').textContent    = meta.price;
+      document.getElementById('pdDropLabel').textContent = meta.drop + ' — ' + inv.code;
+      document.getElementById('pdDropBadge').textContent = meta.drop;
+      document.getElementById('pdMainImg').src = PRODUCT_IMAGES[productId] || '';
+      document.getElementById('pdMainImg').alt = inv.name + ' — BAMBUU Oversized Tee';
+
+      // ── Scarcity ──
+      const remaining = inv.remaining;
+      const total     = inv.total;
+      const gonePct   = ((total - remaining) / total) * 100;
+
+      document.getElementById('pdScarcityFill').style.width = gonePct + '%';
+
+      const scarcityText = document.getElementById('pdScarcityText');
+      const pillText     = document.getElementById('pdPillText');
+      const pillDot      = document.getElementById('pdPillDot');
+
+      if (remaining === 0) {
+        scarcityText.textContent = 'GONE FOREVER — EXTINCT';
+        scarcityText.className   = 'pd-scarcity-text urgent';
+        pillText.textContent     = 'GONE FOREVER';
+        pillDot.classList.add('critical');
+        document.getElementById('pdAddBtn').disabled   = true;
+        document.getElementById('pdClaimBtn').disabled = true;
+      } else {
+        const label = remaining === 1 ? 'LAST UNIT ON EARTH' :
+                      remaining <= 3  ? `${remaining} OF ${total} — ALMOST GONE` :
+                      remaining <= 6  ? `${remaining} OF ${total} REMAINING` :
+                                        `${remaining} OF ${total} REMAINING`;
+        scarcityText.textContent = label;
+        scarcityText.className   = 'pd-scarcity-text ' +
+          (remaining >= 7 ? 'safe' : remaining >= 4 ? 'mid' : 'urgent');
+        pillText.textContent = `${remaining} OF ${total}`;
+        if (remaining <= 2) pillDot.classList.add('critical');
+      }
+
+      // ── Size grid ──
+      const sizeGrid = document.getElementById('pdSizeGrid');
+      let selectedSize = null;
+
+      meta.sizes.forEach(size => {
+        const btn = document.createElement('button');
+        btn.className     = 'pd-size-btn';
+        btn.textContent   = size;
+        btn.dataset.size  = size;
+        btn.addEventListener('click', () => {
+          sizeGrid.querySelectorAll('.pd-size-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedSize = size;
+          document.getElementById('pdSizeError').classList.remove('show');
+          document.getElementById('pdAddedFlash').classList.remove('show');
+        });
+        sizeGrid.appendChild(btn);
+      });
+
+      // ── Add to cart ──
+      document.getElementById('pdAddBtn').addEventListener('click', () => {
+        if (!selectedSize) {
+          document.getElementById('pdSizeError').classList.add('show');
+          sizeGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+        const result = addToCart(productId, selectedSize);
+        const flash  = document.getElementById('pdAddedFlash');
+        flash.classList.add('show');
+        if (result === 'exists') {
+          flash.querySelector('a').previousSibling.textContent = 'Already in cart · ';
+        }
+        setTimeout(() => flash.classList.remove('show'), 4000);
+      });
+
+      // ── Claim btn (opens modal if available, else goes to index) ──
+      document.getElementById('pdClaimBtn').addEventListener('click', () => {
+        window.location.href = 'index.html#collection';
+      });
+
+      // ── Accordion ──
+      document.querySelectorAll('.pd-accordion-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          const isOpen = btn.classList.contains('open');
+
+          // Close all
+          document.querySelectorAll('.pd-accordion-trigger').forEach(b => b.classList.remove('open'));
+          document.querySelectorAll('.pd-accordion-body').forEach(b => b.classList.remove('open'));
+
+          if (!isOpen) {
+            btn.classList.add('open');
+            target.classList.add('open');
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

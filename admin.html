@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAMBUU — Admin Image Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --black:       #080808;
+      --black-soft:  #111111;
+      --black-mid:   #1a1a1a;
+      --black-light: #222222;
+      --white:       #f5f5f5;
+      --white-dim:   #aaaaaa;
+      --white-faint: #444444;
+      --accent:      #C0392B;
+      --accent-dark: #96281B;
+      --green:       #27ae60;
+      --font-head:   'Space Grotesk', sans-serif;
+      --font-body:   'Inter', sans-serif;
+    }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { background: var(--black); color: var(--white); font-family: var(--font-body); font-size: 14px; min-height: 100vh; }
+
+    /* ── LOCK SCREEN ── */
+    #lockScreen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--black);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0;
+    }
+    .lock-logo {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .lock-sub {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      font-family: var(--font-head);
+      font-weight: 600;
+      margin-bottom: 48px;
+    }
+    .lock-card {
+      background: var(--black-soft);
+      border: 1px solid var(--black-light);
+      padding: 40px 48px;
+      width: min(420px, 90vw);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .lock-label {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--white-dim);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .lock-input {
+      width: 100%;
+      background: var(--black-mid);
+      border: 1px solid var(--black-light);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 15px;
+      padding: 14px 16px;
+      outline: none;
+      letter-spacing: 0.06em;
+      transition: border-color 0.2s;
+    }
+    .lock-input:focus { border-color: var(--accent); }
+    .lock-input.error { border-color: var(--accent); animation: shake 0.35s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%       { transform: translateX(-6px); }
+      75%       { transform: translateX(6px); }
+    }
+    .lock-btn {
+      width: 100%;
+      background: var(--accent);
+      border: none;
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      padding: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lock-btn:hover { background: var(--accent-dark); }
+    .lock-err {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      display: none;
+    }
+
+    /* ── ADMIN SHELL ── */
+    #adminShell { display: none; }
+    .admin-topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--black-soft);
+      border-bottom: 1px solid var(--black-light);
+      padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .admin-brand {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--white);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .admin-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      background: var(--accent);
+      color: var(--white);
+      padding: 3px 8px;
+    }
+    .admin-topbar-right { display: flex; align-items: center; gap: 16px; }
+    .topbar-btn {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 8px 18px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .topbar-btn--outline {
+      background: none;
+      border: 1px solid var(--black-light);
+      color: var(--white-dim);
+    }
+    .topbar-btn--outline:hover { border-color: var(--white-dim); color: var(--white); }
+    .topbar-btn--accent { background: var(--accent); color: var(--white); }
+    .topbar-btn--accent:hover { background: var(--accent-dark); }
+    .topbar-btn--green { background: var(--green); color: var(--white); }
+    .topbar-btn--green:hover { background: #1e9c50; }
+
+    /* ── STATUS BAR ── */
+    .admin-status {
+      background: var(--black-mid);
+      border-bottom: 1px solid var(--black-light);
+      padding: 10px 40px;
+      display: flex; align-items: center; gap: 24px;
+      font-size: 12px;
+      color: var(--white-dim);
+      letter-spacing: 0.06em;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 6px; }
+    .status-dot.warn { background: #e67e22; }
+
+    /* ── MAIN CONTENT ── */
+    .admin-main { padding: 40px; max-width: 1400px; margin: 0 auto; }
+    .drop-section { margin-bottom: 56px; }
+    .drop-heading {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .drop-title {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--black-light);
+    }
+
+    /* ── PRODUCT GRID ── */
+    .product-admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2px;
+    }
+    .product-admin-card {
+      background: var(--black-soft);
+      border: 1px solid var(--black-light);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s;
+    }
+    .product-admin-card.has-custom { border-color: var(--green); }
+    .product-admin-card.has-custom .pac-status { color: var(--green); }
+
+    /* Image preview */
+    .pac-preview {
+      position: relative;
+      aspect-ratio: 3/4;
+      background: var(--black-mid);
+      overflow: hidden;
+    }
+    .pac-preview img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: opacity 0.3s;
+    }
+    .pac-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      cursor: pointer;
+    }
+    .pac-preview:hover .pac-overlay { opacity: 1; }
+    .pac-overlay-text {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--white);
+      text-align: center;
+      line-height: 1.6;
+    }
+    .pac-custom-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: var(--green);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 3px 8px;
+      display: none;
+    }
+    .has-custom .pac-custom-badge { display: block; }
+
+    /* Card body */
+    .pac-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .pac-name {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--white);
+    }
+    .pac-code {
+      font-size: 11px;
+      color: var(--white-faint);
+      letter-spacing: 0.1em;
+    }
+    .pac-status {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--white-faint);
+      font-family: var(--font-head);
+      font-weight: 600;
+    }
+
+    /* Upload zone */
+    .pac-upload-zone {
+      border: 1px dashed var(--black-light);
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+    .pac-upload-zone:hover { border-color: var(--accent); background: rgba(192,57,43,0.05); }
+    .pac-upload-zone.dragover { border-color: var(--accent); background: rgba(192,57,43,0.08); }
+    .pac-upload-zone input[type="file"] {
+      position: absolute; inset: 0;
+      opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .pac-upload-label {
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--white-dim);
+      pointer-events: none;
+    }
+    .pac-upload-hint {
+      font-size: 10px;
+      color: var(--white-faint);
+      margin-top: 4px;
+      pointer-events: none;
+    }
+
+    /* URL input */
+    .pac-url-row {
+      display: flex;
+      gap: 8px;
+    }
+    .pac-url-input {
+      flex: 1;
+      background: var(--black-mid);
+      border: 1px solid var(--black-light);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 12px;
+      padding: 8px 12px;
+      outline: none;
+      transition: border-color 0.2s;
+      min-width: 0;
+    }
+    .pac-url-input::placeholder { color: var(--white-faint); }
+    .pac-url-input:focus { border-color: var(--accent); }
+    .pac-url-btn {
+      flex-shrink: 0;
+      background: var(--black-light);
+      border: none;
+      color: var(--white-dim);
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .pac-url-btn:hover { background: var(--accent); color: var(--white); }
+
+    /* Card actions */
+    .pac-actions { display: flex; gap: 8px; }
+    .pac-save-btn {
+      flex: 1;
+      background: var(--accent);
+      border: none;
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .pac-save-btn:hover { background: var(--accent-dark); }
+    .pac-reset-btn {
+      background: none;
+      border: 1px solid var(--black-light);
+      color: var(--white-faint);
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .pac-reset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── EXPORT PANEL ── */
+    .export-section {
+      background: var(--black-soft);
+      border: 1px solid var(--black-light);
+      padding: 32px 40px;
+      margin-bottom: 40px;
+    }
+    .export-title {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .export-desc {
+      font-size: 13px;
+      color: var(--white-dim);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .export-code {
+      background: var(--black);
+      border: 1px solid var(--black-light);
+      padding: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #a8d8a8;
+      white-space: pre;
+      overflow-x: auto;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .export-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* ── TOAST ── */
+    .admin-toast {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      background: var(--black-soft);
+      border: 1px solid var(--black-light);
+      border-left: 3px solid var(--green);
+      padding: 14px 20px;
+      font-family: var(--font-head);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      z-index: 9000;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .admin-toast.show { opacity: 1; transform: translateY(0); }
+    .admin-toast.error { border-left-color: var(--accent); }
+
+    /* ── INSTRUCTIONS ── */
+    .instructions {
+      background: var(--black-mid);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 13px;
+      color: var(--white-dim);
+      line-height: 1.8;
+    }
+    .instructions strong { color: var(--white); font-family: var(--font-head); letter-spacing: 0.08em; }
+    .instructions ol { padding-left: 20px; }
+    .instructions li { margin-bottom: 6px; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--black-light); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════
+       LOCK SCREEN
+  ═══════════════════════════════ -->
+  <div id="lockScreen">
+    <div class="lock-logo">BAMBUU</div>
+    <div class="lock-sub">BACKEND ADMIN — RESTRICTED ACCESS</div>
+    <div class="lock-card">
+      <div>
+        <label class="lock-label" for="lockPass">ADMIN PASSWORD</label>
+        <input type="password" id="lockPass" class="lock-input" placeholder="Enter password" autocomplete="off" />
+        <div class="lock-err" id="lockErr">Incorrect password. Access denied.</div>
+      </div>
+      <button class="lock-btn" id="lockBtn">ENTER ADMIN PANEL</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       ADMIN SHELL
+  ═══════════════════════════════ -->
+  <div id="adminShell">
+
+    <!-- Top bar -->
+    <div class="admin-topbar">
+      <div class="admin-brand">
+        BAMBUU <span class="admin-badge">ADMIN</span>
+      </div>
+      <div class="admin-topbar-right">
+        <button class="topbar-btn topbar-btn--green" onclick="saveAll()">SAVE ALL IMAGES</button>
+        <button class="topbar-btn topbar-btn--accent" onclick="showExport()">EXPORT CONFIG</button>
+        <button class="topbar-btn topbar-btn--outline" onclick="resetAll()">RESET ALL</button>
+        <button class="topbar-btn topbar-btn--outline" onclick="logout()">LOG OUT</button>
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div class="admin-status" id="adminStatus">
+      <span><span class="status-dot" id="statusDot"></span><span id="statusText">Loading...</span></span>
+      <span id="statusCustomCount"></span>
+    </div>
+
+    <div class="admin-main">
+
+      <!-- Instructions -->
+      <div class="instructions">
+        <strong>HOW THIS WORKS</strong><br /><br />
+        <ol>
+          <li><strong>Upload a file</strong> (JPG, PNG, WebP) by clicking the upload zone or dragging a file onto it — or paste an <strong>image URL</strong> from your hosting (Cloudinary, Google Drive, etc.).</li>
+          <li>Hit <strong>SAVE IMAGE</strong> on each card, or use <strong>SAVE ALL</strong> in the top bar.</li>
+          <li>Images are stored in this browser's local storage. The storefront on <em>this same device</em> will instantly show your real designs.</li>
+          <li>For <strong>deployment to all visitors</strong>: click <strong>EXPORT CONFIG</strong>, copy the generated code block, and paste it into <code>script.js</code> replacing the <code>PRODUCT_IMAGES</code> object.</li>
+        </ol>
+      </div>
+
+      <!-- Export panel (hidden by default) -->
+      <div class="export-section" id="exportSection" style="display:none;">
+        <div class="export-title">EXPORT — PRODUCT_IMAGES CONFIG</div>
+        <div class="export-desc">
+          Copy this block and paste it into <strong>script.js</strong>, replacing the existing <code>const PRODUCT_IMAGES = { … }</code> block.
+          This makes your images permanent for all visitors — not just this device.
+        </div>
+        <div class="export-code" id="exportCode"></div>
+        <div class="export-actions">
+          <button class="topbar-btn topbar-btn--accent" onclick="copyExport()">COPY TO CLIPBOARD</button>
+          <button class="topbar-btn topbar-btn--outline" onclick="document.getElementById('exportSection').style.display='none'">CLOSE</button>
+        </div>
+      </div>
+
+      <!-- DROP 003 -->
+      <div class="drop-section">
+        <div class="drop-heading">— CURRENT DROP</div>
+        <div class="drop-title">DROP 003 · 6 PIECES</div>
+        <div class="product-admin-grid" id="grid-003"></div>
+      </div>
+
+      <!-- DROP 004 -->
+      <div class="drop-section">
+        <div class="drop-heading">— FEATURED PIECES</div>
+        <div class="drop-title">DROP 004 · 4 PIECES</div>
+        <div class="product-admin-grid" id="grid-004"></div>
+      </div>
+
+    </div><!-- /admin-main -->
+  </div><!-- /adminShell -->
+
+  <!-- Toast -->
+  <div class="admin-toast" id="adminToast"></div>
+
+  <script>
+    'use strict';
+
+    // ── CONFIG ──────────────────────────────────────────────────────────────
+    // Change this password to whatever your team uses.
+    // Keep admin.html out of your public repo if you want tighter security.
+    var ADMIN_PASSWORD = 'bambuu@admin2026';
+
+    var STORAGE_KEY = 'bambuuAdminImages';
+
+    var PRODUCTS = [
+      { id: 1,  name: 'VOID OVERSIZED TEE',   code: '003-01', drop: '003' },
+      { id: 2,  name: 'ANARCHY DROP TEE',     code: '003-02', drop: '003' },
+      { id: 3,  name: 'CHAOS GRAPHIC TEE',    code: '003-03', drop: '003' },
+      { id: 4,  name: 'EXILE LOGO TEE',       code: '003-04', drop: '003' },
+      { id: 5,  name: 'RUPTURE HEAVY TEE',    code: '003-05', drop: '003' },
+      { id: 6,  name: 'SACRED STATEMENT TEE', code: '003-06', drop: '003' },
+      { id: 7,  name: 'VOID DROP 001',        code: '004-01', drop: '004' },
+      { id: 8,  name: 'GHOST DROP 002',       code: '004-02', drop: '004' },
+      { id: 9,  name: 'STATIC DROP 003',      code: '004-03', drop: '004' },
+      { id: 10, name: 'NOIR DROP 004',        code: '004-04', drop: '004' },
+    ];
+
+    // Fallback Unsplash images (same as script.js PRODUCT_IMAGES)
+    var DEFAULTS = {
+      1:  'https://images.unsplash.com/photo-1532202193792-e95ef22f1bce?w=600&q=80',
+      2:  'https://images.unsplash.com/photo-1521498542256-5aeb47ba2b36?w=600&q=80',
+      3:  'https://images.unsplash.com/photo-1661110546797-d86cc72a2765?w=600&q=80',
+      4:  'https://images.unsplash.com/photo-1775979654476-89575df179bd?w=600&q=80',
+      5:  'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80',
+      6:  'https://images.unsplash.com/photo-1622445275992-e7efb32d2257?w=600&q=80',
+      7:  'https://images.unsplash.com/photo-1503341733017-1901578f9f1e?w=600&q=80',
+      8:  'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80',
+      9:  'https://images.unsplash.com/photo-1775234576197-b916f4115679?w=600&q=80',
+      10: 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600&q=80',
+    };
+
+    // Working state — tracks pending (unsaved) URL changes per card
+    var pending = {};
+
+    // ── LOCK / AUTH ─────────────────────────────────────────────────────────
+    function login() {
+      var pass = document.getElementById('lockPass').value;
+      var inp  = document.getElementById('lockPass');
+      var err  = document.getElementById('lockErr');
+      if (pass === ADMIN_PASSWORD) {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('adminShell').style.display = 'block';
+        buildUI();
+        updateStatus();
+      } else {
+        inp.classList.add('error');
+        err.style.display = 'block';
+        inp.value = '';
+        setTimeout(function() { inp.classList.remove('error'); }, 400);
+      }
+    }
+
+    function logout() {
+      document.getElementById('lockScreen').style.display = 'flex';
+      document.getElementById('adminShell').style.display = 'none';
+      document.getElementById('lockPass').value = '';
+    }
+
+    document.getElementById('lockBtn').addEventListener('click', login);
+    document.getElementById('lockPass').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') login();
+    });
+
+    // ── STORAGE ─────────────────────────────────────────────────────────────
+    function getCustomImages() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch(e) { return {}; }
+    }
+
+    function saveCustomImages(obj) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    }
+
+    // ── BUILD UI ─────────────────────────────────────────────────────────────
+    function buildUI() {
+      var custom = getCustomImages();
+      ['003','004'].forEach(function(drop) {
+        var grid = document.getElementById('grid-' + drop);
+        grid.innerHTML = '';
+        PRODUCTS.filter(function(p) { return p.drop === drop; }).forEach(function(p) {
+          grid.appendChild(buildCard(p, custom));
+        });
+      });
+    }
+
+    function buildCard(p, custom) {
+      var isCustom   = !!(custom[p.id] && custom[p.id] !== DEFAULTS[p.id]);
+      var currentUrl = custom[p.id] || DEFAULTS[p.id];
+
+      var card = document.createElement('div');
+      card.className = 'product-admin-card' + (isCustom ? ' has-custom' : '');
+      card.id = 'card-' + p.id;
+
+      card.innerHTML =
+        '<div class="pac-preview" onclick="triggerUpload(' + p.id + ')">' +
+          '<img id="img-' + p.id + '" src="' + currentUrl + '" alt="' + p.name + '" />' +
+          '<div class="pac-custom-badge">CUSTOM IMAGE</div>' +
+          '<div class="pac-overlay">' +
+            '<div class="pac-overlay-text">CLICK TO<br/>UPLOAD IMAGE</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="pac-body">' +
+          '<div>' +
+            '<div class="pac-name">' + p.name + '</div>' +
+            '<div class="pac-code">' + p.code + ' · DROP ' + p.drop + '</div>' +
+          '</div>' +
+          '<div class="pac-status" id="status-' + p.id + '">' + (isCustom ? '✓ CUSTOM IMAGE ACTIVE' : '◌ USING PLACEHOLDER') + '</div>' +
+
+          '<!-- Upload zone -->' +
+          '<div class="pac-upload-zone" id="zone-' + p.id + '">' +
+            '<input type="file" id="file-' + p.id + '" accept="image/*" onchange="handleFile(' + p.id + ', this)" />' +
+            '<div class="pac-upload-label">DRAG & DROP OR CLICK TO UPLOAD</div>' +
+            '<div class="pac-upload-hint">JPG · PNG · WebP · max 5MB</div>' +
+          '</div>' +
+
+          '<!-- URL input -->' +
+          '<div class="pac-url-row">' +
+            '<input type="text" class="pac-url-input" id="url-' + p.id + '" placeholder="Or paste image URL (https://…)" value="' + (isCustom ? currentUrl : '') + '" />' +
+            '<button class="pac-url-btn" onclick="applyUrl(' + p.id + ')">APPLY</button>' +
+          '</div>' +
+
+          '<!-- Actions -->' +
+          '<div class="pac-actions">' +
+            '<button class="pac-save-btn" onclick="saveCard(' + p.id + ')">SAVE IMAGE</button>' +
+            '<button class="pac-reset-btn" onclick="resetCard(' + p.id + ')">RESET</button>' +
+          '</div>' +
+        '</div>';
+
+      // Drag-and-drop on upload zone
+      var zone = card.querySelector('.pac-upload-zone');
+      zone.addEventListener('dragover', function(e) { e.preventDefault(); zone.classList.add('dragover'); });
+      zone.addEventListener('dragleave', function() { zone.classList.remove('dragover'); });
+      zone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+        var file = e.dataTransfer.files[0];
+        if (file) processFile(p.id, file);
+      });
+
+      return card;
+    }
+
+    // ── FILE HANDLING ────────────────────────────────────────────────────────
+    function triggerUpload(id) {
+      document.getElementById('file-' + id).click();
+    }
+
+    function handleFile(id, input) {
+      var file = input.files[0];
+      if (file) processFile(id, file);
+    }
+
+    function processFile(id, file) {
+      if (!file.type.startsWith('image/')) {
+        toast('Not an image file.', true); return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        toast('File too large — max 5 MB.', true); return;
+      }
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var dataUrl = e.target.result;
+        pending[id] = dataUrl;
+        document.getElementById('img-' + id).src = dataUrl;
+        document.getElementById('url-' + id).value = '';
+        markUnsaved(id);
+        toast('Image loaded for ' + getProductName(id) + ' — click SAVE IMAGE to confirm.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyUrl(id) {
+      var url = document.getElementById('url-' + id).value.trim();
+      if (!url) { toast('Enter a URL first.', true); return; }
+      if (!url.startsWith('http')) { toast('URL must start with http:// or https://', true); return; }
+      pending[id] = url;
+      document.getElementById('img-' + id).src = url;
+      markUnsaved(id);
+      toast('URL set for ' + getProductName(id) + ' — click SAVE IMAGE to confirm.');
+    }
+
+    // ── SAVE / RESET ─────────────────────────────────────────────────────────
+    function saveCard(id) {
+      var url = pending[id];
+      if (!url) {
+        // Check if URL input has a value that wasn't explicitly applied
+        var urlInput = document.getElementById('url-' + id);
+        if (urlInput && urlInput.value.trim()) {
+          url = urlInput.value.trim();
+        } else {
+          toast('No new image for ' + getProductName(id) + ' — upload a file or paste a URL first.', true);
+          return;
+        }
+      }
+      var custom = getCustomImages();
+      custom[id] = url;
+      saveCustomImages(custom);
+      delete pending[id];
+      markSaved(id, true);
+      updateStatus();
+      toast('✓ Saved: ' + getProductName(id));
+    }
+
+    function saveAll() {
+      var custom = getCustomImages();
+      var savedCount = 0;
+      PRODUCTS.forEach(function(p) {
+        var url = pending[p.id];
+        if (!url) {
+          var urlInput = document.getElementById('url-' + p.id);
+          if (urlInput && urlInput.value.trim() && urlInput.value.trim().startsWith('http')) {
+            url = urlInput.value.trim();
+          }
+        }
+        if (url) {
+          custom[p.id] = url;
+          delete pending[p.id];
+          markSaved(p.id, true);
+          savedCount++;
+        }
+      });
+      if (savedCount === 0) {
+        toast('Nothing to save — upload images or paste URLs first.', true);
+        return;
+      }
+      saveCustomImages(custom);
+      updateStatus();
+      toast('✓ Saved ' + savedCount + ' image' + (savedCount > 1 ? 's' : '') + ' successfully.');
+    }
+
+    function resetCard(id) {
+      if (!confirm('Reset ' + getProductName(id) + ' to the placeholder image?')) return;
+      var custom = getCustomImages();
+      delete custom[id];
+      saveCustomImages(custom);
+      delete pending[id];
+      document.getElementById('img-' + id).src = DEFAULTS[id];
+      document.getElementById('url-' + id).value = '';
+      markSaved(id, false);
+      updateStatus();
+      toast('Reset to placeholder: ' + getProductName(id));
+    }
+
+    function resetAll() {
+      if (!confirm('Reset ALL products to placeholder images? This cannot be undone.')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      pending = {};
+      buildUI();
+      updateStatus();
+      toast('All images reset to placeholders.');
+    }
+
+    // ── CARD STATE HELPERS ───────────────────────────────────────────────────
+    function markUnsaved(id) {
+      var card = document.getElementById('card-' + id);
+      var status = document.getElementById('status-' + id);
+      if (card) { card.classList.remove('has-custom'); card.style.borderColor = '#e67e22'; }
+      if (status) { status.textContent = '⚠ UNSAVED — CLICK SAVE IMAGE'; status.style.color = '#e67e22'; }
+    }
+
+    function markSaved(id, isCustom) {
+      var card   = document.getElementById('card-' + id);
+      var status = document.getElementById('status-' + id);
+      if (isCustom) {
+        if (card) { card.classList.add('has-custom'); card.style.borderColor = ''; }
+        if (status) { status.textContent = '✓ CUSTOM IMAGE ACTIVE'; status.style.color = ''; }
+      } else {
+        if (card) { card.classList.remove('has-custom'); card.style.borderColor = ''; }
+        if (status) { status.textContent = '◌ USING PLACEHOLDER'; status.style.color = ''; }
+      }
+    }
+
+    function getProductName(id) {
+      var p = PRODUCTS.find(function(x) { return x.id === id; });
+      return p ? p.name : 'Product ' + id;
+    }
+
+    // ── STATUS BAR ───────────────────────────────────────────────────────────
+    function updateStatus() {
+      var custom    = getCustomImages();
+      var count     = Object.keys(custom).length;
+      var dot       = document.getElementById('statusDot');
+      var txt       = document.getElementById('statusText');
+      var countEl   = document.getElementById('statusCustomCount');
+      if (count > 0) {
+        dot.className = 'status-dot';
+        txt.textContent = 'Admin images active — changes apply instantly on this device';
+      } else {
+        dot.className = 'status-dot warn';
+        txt.textContent = 'No custom images — all products using placeholder photos';
+      }
+      countEl.textContent = count > 0 ? count + ' / 10 products have custom images' : '';
+    }
+
+    // ── EXPORT ───────────────────────────────────────────────────────────────
+    function showExport() {
+      var custom = getCustomImages();
+      var lines  = ["const PRODUCT_IMAGES = {"];
+
+      PRODUCTS.forEach(function(p, i) {
+        var url     = custom[p.id] || DEFAULTS[p.id];
+        var isBase64 = url.startsWith('data:');
+        var displayUrl = isBase64
+          ? '/* BASE64 — host this file externally and replace with URL */ \'' + url.slice(0, 60) + '…\''
+          : "'" + url + "'";
+        var comma = i < PRODUCTS.length - 1 ? ',' : '';
+        lines.push('  ' + p.id + ':  ' + displayUrl + comma + '  // ' + p.name);
+      });
+      lines.push("};");
+
+      var code = document.getElementById('exportCode');
+      code.textContent = lines.join('\n');
+      document.getElementById('exportSection').style.display = 'block';
+      document.getElementById('exportSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function copyExport() {
+      var text = document.getElementById('exportCode').textContent;
+      navigator.clipboard.writeText(text).then(function() {
+        toast('✓ Copied to clipboard — paste into script.js');
+      }).catch(function() {
+        toast('Select the code above and copy manually (Ctrl+C).', true);
+      });
+    }
+
+    // ── TOAST ────────────────────────────────────────────────────────────────
+    var toastTimer;
+    function toast(msg, isError) {
+      var el = document.getElementById('adminToast');
+      clearTimeout(toastTimer);
+      el.textContent = msg;
+      el.className = 'admin-toast' + (isError ? ' error' : '');
+      requestAnimationFrame(function() { requestAnimationFrame(function() { el.classList.add('show'); }); });
+      toastTimer = setTimeout(function() { el.classList.remove('show'); }, 3000);
+    }
+  </script>
+</body>
+</html>

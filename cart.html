@@ -307,7 +307,6 @@
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <div class="nav-left">
-      <a href="index.html" class="nav-link">Shop</a>
       <a href="index.html#products" class="nav-link">Drops</a>
       <a href="index.html#lookbook" class="nav-link">Lookbook</a>
     </div>
@@ -423,14 +422,28 @@
         </div>
       </div>
       <div class="footer-links">
-        <div class="footer-col"><h4>Shop</h4><a href="index.html">All Pieces</a><a href="index.html#products">Drop 003</a><a href="index.html#collection">Drop 004</a></div>
-        <div class="footer-col"><h4>Info</h4><a href="about.html">About BAMBUU</a><a href="index.html#sizing">Sizing Guide</a></div>
-        <div class="footer-col"><h4>Support</h4><a href="#">Shipping & Returns</a><a href="#">Contact Us</a></div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="index.html#products">Drop 003</a>
+          <a href="index.html#collection">Drop 004</a>
+          <a href="index.html#lookbook">Lookbook</a>
+          <a href="wishlist.html">Wishlist</a>
+        </div>
+        <div class="footer-col">
+          <h4>Info</h4>
+          <a href="about.html">About BAMBUU</a>
+          <a href="faq.html">FAQs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="returns.html">Shipping & Returns</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 BAMBUU STREETWEAR. ALL RIGHTS RESERVED. MADE IN INDIA.</span>
-      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      <div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
     </div>
   </footer>
 
@@ -461,36 +474,54 @@
         empty.style.display  = 'none';
 
         // Build items HTML
-        listEl.innerHTML = cart.map(item => `
-          <div class="cart-item" data-id="${item.id}" data-size="${item.size}">
-            <div class="cart-item-thumb">
-              <img src="${item.image}" alt="${item.name}" loading="lazy" />
-            </div>
-            <div class="cart-item-info">
-              <div class="cart-item-drop">${item.drop} — ${item.code}</div>
-              <div class="cart-item-name">${item.name}</div>
-              <div class="cart-item-meta">
-                <span class="cart-item-size-tag">${item.size}</span>
-                <span class="cart-item-scarcity">${item.remaining} of 10 remaining</span>
-              </div>
-            </div>
-            <div class="cart-item-price">${item.price}</div>
-            <button class="cart-remove-btn" data-id="${item.id}" data-size="${item.size}" aria-label="Remove item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-          </div>
-        `).join('');
+        listEl.innerHTML = cart.map(function(item) {
+          var qty = item.qty || 1;
+          return '<div class="cart-item" data-id="' + item.id + '" data-size="' + item.size + '">' +
+            '<div class="cart-item-thumb"><img src="' + item.image + '" alt="' + item.name + '" loading="lazy" /></div>' +
+            '<div class="cart-item-info">' +
+              '<div class="cart-item-drop">' + item.drop + ' — ' + item.code + '</div>' +
+              '<div class="cart-item-name">' + item.name + '</div>' +
+              '<div class="cart-item-meta">' +
+                '<span class="cart-item-size-tag">' + item.size + '</span>' +
+                '<span class="cart-item-scarcity">' + item.remaining + ' of 10 remaining</span>' +
+              '</div>' +
+              '<div class="cd-qty" style="margin-top:10px;">' +
+                '<button class="cd-qty-btn cart-qty-minus" data-id="' + item.id + '" data-size="' + item.size + '">−</button>' +
+                '<span class="cart-qty-val">' + qty + '</span>' +
+                '<button class="cd-qty-btn cart-qty-plus" data-id="' + item.id + '" data-size="' + item.size + '">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="cart-item-price">' + fmt(item.priceNum * qty) + '</div>' +
+            '<button class="cart-remove-btn" data-id="' + item.id + '" data-size="' + item.size + '" aria-label="Remove item">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+            '</button>' +
+          '</div>';
+        }).join('');
 
         // Remove handlers
-        listEl.querySelectorAll('.cart-remove-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
+        listEl.querySelectorAll('.cart-remove-btn').forEach(function(btn) {
+          btn.addEventListener('click', function() {
             removeFromCart(parseInt(btn.dataset.id), btn.dataset.size);
             renderCart();
           });
         });
 
+        // Qty handlers
+        listEl.querySelectorAll('.cart-qty-minus').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            updateCartQty(parseInt(btn.dataset.id), btn.dataset.size, -1);
+            renderCart();
+          });
+        });
+        listEl.querySelectorAll('.cart-qty-plus').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            updateCartQty(parseInt(btn.dataset.id), btn.dataset.size, 1);
+            renderCart();
+          });
+        });
+
         // Totals
-        const subtotal = cart.reduce((s, i) => s + i.priceNum, 0);
+        const subtotal = cart.reduce(function(s, i) { return s + (i.priceNum * (i.qty || 1)); }, 0);
         const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
         const total    = subtotal + shipping;
 

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — BAMBUU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Live Viewer Ticker -->
+  <div class="viewer-ticker" id="viewerTicker">
+    <div class="viewer-left">
+      <span class="viewer-live-dot"></span>
+      <span class="viewer-message" id="viewerMessage">Connecting...</span>
+    </div>
+    <div class="viewer-right">
+      <span class="viewer-warning">10 PIECES. NO RESTOCK. NO EXCEPTIONS.</span>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-track">
+      <span>DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp; EXCLUSIVELY INDIA &nbsp;/&nbsp; DROP 003 — LIMITED UNITS &nbsp;/&nbsp; FREE SHIPPING ABOVE ₹7,000 &nbsp;/&nbsp; EXCLUSIVELY INDIA &nbsp;/&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <a href="index.html#products" class="nav-link">Drops</a>
+      <a href="index.html#lookbook" class="nav-link">Lookbook</a>
+    </div>
+    <a href="index.html" class="brand-logo">BAMBUU</a>
+    <div class="nav-right">
+      <a href="about.html" class="nav-link">About</a>
+      <a href="#" class="nav-link nav-icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </a>
+      <a href="cart.html" class="nav-link nav-icon" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <nav class="mobile-nav">
+      <a href="index.html">Shop</a>
+      <a href="index.html#products">Drops</a>
+      <a href="index.html#lookbook">Lookbook</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="mobile-meta"><span>DROP 003 — LIVE NOW</span></div>
+  </div>
+
+  <!-- FAQ Page -->
+  <main class="info-page">
+    <h1 class="info-page__title">FREQUENTLY ASKED</h1>
+    <p class="info-page__sub">If it's not answered here, email us at drops@bambuu.in</p>
+
+    <div class="info-section">
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          How many pieces are in each drop?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-body">
+          <p>Every drop at BAMBUU is strictly 10 units. That's not a marketing line — that's the entire production run. Once the 10 are gone, they're gone. No restock. No waiting list. No second chance.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          Do you restock sold-out pieces?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-body">
+          <p>Never. If something says EXTINCT, it means the world no longer has any available. We don't do restocks by design — the scarcity is the point. The only way to get a piece is to be there when the drop goes live.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          What sizes are available?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-body">
+          <p>Most pieces are available in XS through 3XL. Exact sizes per drop are listed on each product page. All BAMBUU pieces are cut oversized — if you prefer a fitted look, size down by one. See our <a href="#" class="sizing-guide-link">Sizing Guide</a> for exact measurements.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          Where do you ship?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-body">
+          <p>India only. We're a domestic label and we intend to stay that way for now. Pan-India delivery via premium courier partners. Delivered in 5–8 business days for standard, 2–3 for express.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          Is shipping free?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-body">
+          <p>Standard shipping is free on orders above ₹7,000. Below that, it's ₹99. Express delivery (2–3 days) is ₹249 regardless of order value. Cash on delivery adds a ₹30 handling fee.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          Can I return or exchange a piece?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-body">
+          <p>All sales are final. No returns. We make limited-run, limited-quantity drops — the economics of accepting returns on 10-unit runs don't work. However, size exchanges (subject to availability) are considered within 48 hours of delivery. Read our full <a href="returns.html">Returns Policy</a>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          What payment methods do you accept?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-body">
+          <p>UPI, all major credit/debit cards, net banking, and wallets via Razorpay. We also offer Cash on Delivery (COD) with a ₹30 handling fee. All online payments are 256-bit SSL encrypted.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          How do I know when the next drop goes live?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-body">
+          <p>Follow us on Instagram at <a href="https://instagram.com/bambuu.drops" target="_blank" rel="noopener">@bambuu.drops</a>. Drop dates are announced 24–48 hours in advance. The countdown timer on the homepage shows time remaining to the next drop.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          What fabric do you use?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-body">
+          <p>All pieces are 280 GSM 100% premium combed cotton, sourced and manufactured in India. Preshrunk. Heavyweight. Built to last — not fast fashion, not disposable.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          How do I care for my BAMBUU piece?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-body">
+          <p>Cold wash inside out. Hang dry — no tumble dryer. Do not bleach. Do not iron directly on the print. Treat it like the limited piece it is.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="info-section" style="margin-top:48px;">
+      <h2>STILL HAVE QUESTIONS?</h2>
+      <p>Drop us a line at <a href="mailto:drops@bambuu.in">drops@bambuu.in</a> or use the <a href="contact.html">Contact form</a>. We respond within 24 hours on weekdays.</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">BAMBUU</div>
+        <p class="footer-tagline">Indian Streetwear. No Compromise.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Shop</h4><a href="index.html">All Pieces</a><a href="index.html#collection">The Pieces</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="returns.html">Shipping & Returns</a><a href="contact.html">Contact Us</a><a href="faq.html">FAQs</a></div>
+        <div class="footer-col"><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BAMBUU STREETWEAR. ALL RIGHTS RESERVED. MADE IN INDIA.</span>
+      <div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-trigger').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var item = btn.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); });
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>

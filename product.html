@@ -376,7 +376,6 @@
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <div class="nav-left">
-      <a href="index.html" class="nav-link">Shop</a>
       <a href="index.html#products" class="nav-link">Drops</a>
       <a href="index.html#lookbook" class="nav-link">Lookbook</a>
     </div>
@@ -479,15 +478,35 @@
           Added to cart &nbsp;·&nbsp; <a href="cart.html" style="color:inherit;text-decoration:underline;">View Cart</a>
         </div>
 
+        <!-- Quantity picker -->
+        <div class="pd-section-label" style="margin-top:24px;">Quantity</div>
+        <div style="display:flex;align-items:center;gap:0;margin-bottom:24px;">
+          <button class="cd-qty-btn" id="pdQtyMinus" style="width:40px;height:40px;background:var(--black-mid);border:1px solid var(--black-light);font-size:20px;color:var(--white-dim);cursor:pointer;" onclick="document.getElementById('pdQtyVal').textContent=Math.max(1,parseInt(document.getElementById('pdQtyVal').textContent)-1)">−</button>
+          <span id="pdQtyVal" style="min-width:48px;text-align:center;font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--white);background:var(--black-mid);height:40px;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--black-light);border-bottom:1px solid var(--black-light);">1</span>
+          <button class="cd-qty-btn" id="pdQtyPlus" style="width:40px;height:40px;background:var(--black-mid);border:1px solid var(--black-light);font-size:20px;color:var(--white-dim);cursor:pointer;" onclick="document.getElementById('pdQtyVal').textContent=Math.min(3,parseInt(document.getElementById('pdQtyVal').textContent)+1)">+</button>
+        </div>
+
+        <!-- Sizing guide link -->
+        <div style="margin-bottom:8px;">
+          <button class="sizing-guide-link" style="background:none;border:none;color:var(--accent);font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:0.12em;cursor:pointer;text-decoration:underline;padding:0;">SIZE GUIDE →</button>
+        </div>
+
         <!-- Actions -->
         <div class="pd-actions">
           <button class="pd-add-btn" id="pdAddBtn">
-            <span>Add to Cart</span>
+            <span>ADD TO CART</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
           </button>
-          <button class="pd-claim-btn" id="pdClaimBtn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
-            Claim Your Unit (Waitlist)
+          <button class="pd-claim-btn" id="pdBuyNowBtn" style="background:var(--white);color:var(--black);border:none;">
+            BUY NOW
+          </button>
+        </div>
+
+        <!-- Wishlist -->
+        <div style="margin-top:16px;text-align:center;">
+          <button class="wishlist-btn" id="pdWishBtn" data-id="" style="position:static;display:inline-flex;width:auto;height:auto;gap:8px;padding:8px 16px;font-family:var(--font-head);font-size:11px;letter-spacing:0.1em;background:none;border:1px solid var(--black-light);">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span id="pdWishLabel">SAVE TO WISHLIST</span>
           </button>
         </div>
 
@@ -565,6 +584,22 @@
     </div><!-- /pd-layout -->
   </main>
 
+  <!-- You May Also Like -->
+  <section class="rv-section" id="ymal-section">
+    <div style="max-width:1400px;margin:0 auto;">
+      <div class="section-title" style="font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:0.18em;color:var(--white-dim);margin-bottom:28px;">YOU MAY ALSO LIKE</div>
+      <div class="rv-grid" id="ymal-grid"></div>
+    </div>
+  </section>
+
+  <!-- Recently Viewed -->
+  <section class="rv-section" id="rv-section">
+    <div style="max-width:1400px;margin:0 auto;">
+      <div class="section-title" style="font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:0.18em;color:var(--white-dim);margin-bottom:28px;">RECENTLY VIEWED</div>
+      <div class="rv-grid" id="rv-grid"></div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="footer-final-strip">
@@ -587,13 +622,13 @@
       </div>
       <div class="footer-links">
         <div class="footer-col"><h4>Shop</h4><a href="index.html">All Pieces</a><a href="index.html#collection">The Pieces</a></div>
-        <div class="footer-col"><h4>Info</h4><a href="about.html">About BAMBUU</a><a href="index.html#sizing">Sizing Guide</a></div>
-        <div class="footer-col"><h4>Support</h4><a href="#">Shipping & Returns</a><a href="#">Contact Us</a></div>
+        <div class="footer-col"><h4>Info</h4><a href="about.html">About BAMBUU</a><a href="#" class="sizing-guide-link">Sizing Guide</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="returns.html">Shipping & Returns</a><a href="contact.html">Contact Us</a><a href="faq.html">FAQs</a></div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 BAMBUU STREETWEAR. ALL RIGHTS RESERVED. MADE IN INDIA.</span>
-      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      <div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
     </div>
   </footer>
 
@@ -671,43 +706,75 @@
         sizeGrid.appendChild(btn);
       });
 
+      // ── Track recently viewed ──
+      addToRecentlyViewed(productId);
+
+      // ── Wishlist button ──
+      var pdWishBtn = document.getElementById('pdWishBtn');
+      pdWishBtn.dataset.id = productId;
+      (function syncWish() {
+        var wished = isWishlisted(productId);
+        pdWishBtn.classList.toggle('active', wished);
+        document.getElementById('pdWishLabel').textContent = wished ? 'SAVED TO WISHLIST' : 'SAVE TO WISHLIST';
+      })();
+      pdWishBtn.addEventListener('click', function() {
+        var added = toggleWishlist(productId);
+        document.getElementById('pdWishLabel').textContent = added ? 'SAVED TO WISHLIST' : 'SAVE TO WISHLIST';
+      });
+
       // ── Add to cart ──
-      document.getElementById('pdAddBtn').addEventListener('click', () => {
+      document.getElementById('pdAddBtn').addEventListener('click', function() {
         if (!selectedSize) {
           document.getElementById('pdSizeError').classList.add('show');
           sizeGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           return;
         }
-        const result = addToCart(productId, selectedSize);
-        const flash  = document.getElementById('pdAddedFlash');
-        flash.classList.add('show');
-        if (result === 'exists') {
-          flash.querySelector('a').previousSibling.textContent = 'Already in cart · ';
-        }
-        setTimeout(() => flash.classList.remove('show'), 4000);
+        var qty = parseInt(document.getElementById('pdQtyVal').textContent, 10) || 1;
+        var result = addToCart(productId, selectedSize, qty);
+        showToast(result === 'exists' ? 'Already in cart — qty updated' : 'Added to cart: ' + inv.name + ' / ' + selectedSize, 'success', 'cart.html', 'View Cart');
+        openCartDrawer();
       });
 
-      // ── Claim btn (opens modal if available, else goes to index) ──
-      document.getElementById('pdClaimBtn').addEventListener('click', () => {
-        window.location.href = 'index.html#collection';
+      // ── Buy Now btn ──
+      document.getElementById('pdBuyNowBtn').addEventListener('click', function() {
+        if (!selectedSize) {
+          document.getElementById('pdSizeError').classList.add('show');
+          sizeGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+        var qty = parseInt(document.getElementById('pdQtyVal').textContent, 10) || 1;
+        addToCart(productId, selectedSize, qty);
+        window.location.href = 'checkout.html';
       });
 
       // ── Accordion ──
-      document.querySelectorAll('.pd-accordion-trigger').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.dataset.target);
-          const isOpen = btn.classList.contains('open');
-
-          // Close all
-          document.querySelectorAll('.pd-accordion-trigger').forEach(b => b.classList.remove('open'));
-          document.querySelectorAll('.pd-accordion-body').forEach(b => b.classList.remove('open'));
-
-          if (!isOpen) {
-            btn.classList.add('open');
-            target.classList.add('open');
-          }
+      document.querySelectorAll('.pd-accordion-trigger').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var target = document.getElementById(btn.dataset.target);
+          var isOpen = btn.classList.contains('open');
+          document.querySelectorAll('.pd-accordion-trigger').forEach(function(b) { b.classList.remove('open'); });
+          document.querySelectorAll('.pd-accordion-body').forEach(function(b) { b.classList.remove('open'); });
+          if (!isOpen) { btn.classList.add('open'); target.classList.add('open'); }
         });
       });
+
+      // ── You May Also Like ──
+      var ymalGrid = document.getElementById('ymal-grid');
+      if (ymalGrid) {
+        var allIds = Object.keys(INVENTORY).map(Number).filter(function(id) { return id !== productId; });
+        var shuffled = allIds.sort(function() { return Math.random() - 0.5; }).slice(0, 4);
+        ymalGrid.innerHTML = shuffled.map(function(id) {
+          var i = INVENTORY[id]; var m = PRODUCT_META[id];
+          if (!i || !m) return '';
+          return '<a href="product.html?id=' + id + '" class="rv-card">' +
+            '<div class="rv-img"><img src="' + (PRODUCT_IMAGES[id] || '') + '" alt="' + i.name + '" loading="lazy" /></div>' +
+            '<div class="rv-info"><div class="rv-name">' + i.name + '</div><div class="rv-price">' + m.price + '</div></div>' +
+            '</a>';
+        }).join('');
+      }
+
+      // ── Recently Viewed ──
+      renderRecentlyViewed('rv-grid', productId);
 
     })();
   </script>

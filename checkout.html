@@ -250,6 +250,32 @@
       text-transform: uppercase;
     }
 
+    /* Option cards (delivery / payment) */
+    .ck-option-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--black-mid);
+      border: 1px solid var(--black-light);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .ck-option-card:has(input:checked) {
+      border-color: var(--accent);
+      background: rgba(192,57,43,0.06);
+    }
+    .ck-radio-dot {
+      width: 18px; height: 18px; min-width: 18px;
+      border: 2px solid var(--black-light);
+      border-radius: 50%;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .ck-option-card:has(input:checked) .ck-radio-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
     /* Back link */
     .back-link {
       display: inline-flex;
@@ -316,7 +342,6 @@
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <div class="nav-left">
-      <a href="index.html" class="nav-link">Shop</a>
       <a href="index.html#products" class="nav-link">Drops</a>
       <a href="index.html#lookbook" class="nav-link">Lookbook</a>
     </div>
@@ -445,6 +470,50 @@
           </div>
         </div>
 
+        <div class="form-section">
+          <div class="form-section-title">03 — Delivery Method</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <label class="ck-option-card" id="del-standard">
+              <input type="radio" name="delivery" value="standard" checked style="display:none;" />
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:0.1em;color:var(--white);">STANDARD DELIVERY</div>
+                <div style="font-size:12px;color:var(--white-dim);margin-top:4px;">5–8 business days · FREE above ₹7,000 · ₹99 below</div>
+              </div>
+              <div class="ck-radio-dot"></div>
+            </label>
+            <label class="ck-option-card" id="del-express">
+              <input type="radio" name="delivery" value="express" style="display:none;" />
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:0.1em;color:var(--white);">EXPRESS DELIVERY</div>
+                <div style="font-size:12px;color:var(--white-dim);margin-top:4px;">2–3 business days · ₹249</div>
+              </div>
+              <div class="ck-radio-dot"></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">04 — Payment Method</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <label class="ck-option-card" id="pay-razorpay">
+              <input type="radio" name="payment" value="razorpay" checked style="display:none;" />
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:0.1em;color:var(--white);">UPI / CARD / NET BANKING</div>
+                <div style="font-size:12px;color:var(--white-dim);margin-top:4px;">Powered by Razorpay · 256-bit SSL</div>
+              </div>
+              <div class="ck-radio-dot"></div>
+            </label>
+            <label class="ck-option-card" id="pay-cod">
+              <input type="radio" name="payment" value="cod" style="display:none;" />
+              <div style="flex:1;">
+                <div style="font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:0.1em;color:var(--white);">CASH ON DELIVERY</div>
+                <div style="font-size:12px;color:var(--white-dim);margin-top:4px;">Pay when your drop arrives · ₹30 COD fee</div>
+              </div>
+              <div class="ck-radio-dot"></div>
+            </label>
+          </div>
+        </div>
+
       </div><!-- /form-panel -->
 
       <!-- Right: Summary -->
@@ -467,9 +536,9 @@
 
         <button class="rzp-pay-btn" id="rzpBtn" type="button">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-          Pay Securely with Razorpay
+          <span id="rzpBtnLabel">Pay Securely with Razorpay</span>
         </button>
-        <p class="rzp-badge">Powered by Razorpay &nbsp;·&nbsp; 256-bit SSL Encrypted</p>
+        <p class="rzp-badge">Secured &nbsp;·&nbsp; India Only &nbsp;·&nbsp; No Restocks</p>
       </aside>
 
     </div><!-- /checkout-layout -->
@@ -486,13 +555,28 @@
         <p class="footer-tagline">Indian Streetwear. No Compromise.</p>
       </div>
       <div class="footer-links">
-        <div class="footer-col"><h4>Shop</h4><a href="index.html">All Pieces</a><a href="index.html#products">Drop 003</a></div>
-        <div class="footer-col"><h4>Support</h4><a href="#">Shipping & Returns</a><a href="#">Contact Us</a></div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="index.html#products">Drop 003</a>
+          <a href="index.html#collection">Drop 004</a>
+          <a href="index.html#lookbook">Lookbook</a>
+          <a href="wishlist.html">Wishlist</a>
+        </div>
+        <div class="footer-col">
+          <h4>Info</h4>
+          <a href="about.html">About BAMBUU</a>
+          <a href="faq.html">FAQs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="returns.html">Shipping & Returns</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 BAMBUU STREETWEAR. ALL RIGHTS RESERVED. MADE IN INDIA.</span>
-      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      <div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
     </div>
   </footer>
 
@@ -504,6 +588,18 @@
 
       function fmt(n) { return '₹' + n.toLocaleString('en-IN'); }
 
+      var EXPRESS_COST = 249;
+      var COD_FEE = 30;
+
+      function getDelivery() {
+        var r = document.querySelector('input[name="delivery"]:checked');
+        return r ? r.value : 'standard';
+      }
+      function getPayment() {
+        var r = document.querySelector('input[name="payment"]:checked');
+        return r ? r.value : 'razorpay';
+      }
+
       // ── Render summary ──
       function renderSummary() {
         const cart = getCart();
@@ -513,26 +609,28 @@
         if (!cart.length) {
           layout.style.display = 'none';
           empty.style.display  = 'block';
-          return;
+          return 0;
         }
 
         const itemsEl = document.getElementById('csSummaryItems');
-        itemsEl.innerHTML = cart.map(i => `
-          <div class="cs-item">
-            <div class="cs-item-thumb">
-              <img src="${i.image}" alt="${i.name}" loading="lazy" />
-            </div>
-            <div class="cs-item-info">
-              <div class="cs-item-name">${i.name}</div>
-              <div class="cs-item-sub">${i.drop} &nbsp;·&nbsp; Size ${i.size}</div>
-            </div>
-            <div class="cs-item-price">${i.price}</div>
-          </div>
-        `).join('');
+        itemsEl.innerHTML = cart.map(function(i) {
+          var qty = i.qty || 1;
+          return '<div class="cs-item">' +
+            '<div class="cs-item-thumb"><img src="' + i.image + '" alt="' + i.name + '" loading="lazy" /></div>' +
+            '<div class="cs-item-info">' +
+              '<div class="cs-item-name">' + i.name + (qty > 1 ? ' × ' + qty : '') + '</div>' +
+              '<div class="cs-item-sub">' + i.drop + ' &nbsp;·&nbsp; Size ' + i.size + '</div>' +
+            '</div>' +
+            '<div class="cs-item-price">' + fmt(i.priceNum * qty) + '</div>' +
+          '</div>';
+        }).join('');
 
-        const subtotal = cart.reduce((s, i) => s + i.priceNum, 0);
-        const shipping = subtotal >= FREE_SHIPPING ? 0 : SHIPPING_COST;
-        const total    = subtotal + shipping;
+        const subtotal = cart.reduce(function(s, i) { return s + (i.priceNum * (i.qty || 1)); }, 0);
+        var delivery = getDelivery();
+        var payment  = getPayment();
+        var shipping = delivery === 'express' ? EXPRESS_COST : (subtotal >= FREE_SHIPPING ? 0 : SHIPPING_COST);
+        var codFee   = payment === 'cod' ? COD_FEE : 0;
+        const total  = subtotal + shipping + codFee;
 
         document.getElementById('csSubtotal').textContent = fmt(subtotal);
         document.getElementById('csShipping').textContent = shipping === 0 ? 'FREE' : fmt(shipping);
@@ -541,7 +639,17 @@
         return total;
       }
 
-      const totalAmount = renderSummary();
+      var totalAmount = renderSummary();
+
+      // Re-render when delivery/payment changes
+      document.querySelectorAll('input[name="delivery"], input[name="payment"]').forEach(function(inp) {
+        inp.addEventListener('change', function() {
+          totalAmount = renderSummary();
+          var payment = getPayment();
+          var lbl = document.getElementById('rzpBtnLabel');
+          if (lbl) lbl.textContent = payment === 'cod' ? 'Confirm Order — Cash on Delivery' : 'Pay Securely with Razorpay';
+        });
+      });
 
       // ── Validation ──
       function val(id, errorId, check) {
@@ -553,24 +661,39 @@
         return ok;
       }
 
-      // ── Razorpay ──
-      document.getElementById('rzpBtn').addEventListener('click', () => {
+      function generateOrderId() {
+        return 'BMB-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+      }
+
+      // ── Pay button ──
+      document.getElementById('rzpBtn').addEventListener('click', function() {
         const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         const phoneRe = /^[6-9][0-9]{9}$/;
         const pinRe   = /^[1-9][0-9]{5}$/;
 
         const ok = [
-          val('ckName',    'errName',    v => v.length >= 2),
-          val('ckEmail',   'errEmail',   v => emailRe.test(v)),
-          val('ckPhone',   'errPhone',   v => phoneRe.test(v.replace(/\s/g,''))),
-          val('ckAddr1',   'errAddr1',   v => v.length >= 5),
-          val('ckCity',    'errCity',    v => v.length >= 2),
-          val('ckPincode', 'errPincode', v => pinRe.test(v)),
-          val('ckState',   'errState',   v => v !== ''),
+          val('ckName',    'errName',    function(v) { return v.length >= 2; }),
+          val('ckEmail',   'errEmail',   function(v) { return emailRe.test(v); }),
+          val('ckPhone',   'errPhone',   function(v) { return phoneRe.test(v.replace(/\s/g,'')); }),
+          val('ckAddr1',   'errAddr1',   function(v) { return v.length >= 5; }),
+          val('ckCity',    'errCity',    function(v) { return v.length >= 2; }),
+          val('ckPincode', 'errPincode', function(v) { return pinRe.test(v); }),
+          val('ckState',   'errState',   function(v) { return v !== ''; }),
         ].every(Boolean);
 
         if (!ok) {
-          document.querySelector('.has-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          var errEl = document.querySelector('.has-error');
+          if (errEl) errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        var orderId = generateOrderId();
+        var payment = getPayment();
+
+        // COD — skip Razorpay
+        if (payment === 'cod') {
+          clearCart();
+          window.location.href = 'order-confirmed.html?id=' + orderId + '&method=cod';
           return;
         }
 
@@ -579,15 +702,14 @@
         // Get your key from: https://dashboard.razorpay.com/app/keys
         const options = {
           key: 'rzp_test_YOUR_KEY_HERE',
-          amount: totalAmount * 100,            // amount in paise
+          amount: totalAmount * 100,
           currency: 'INR',
           name: 'BAMBUU',
           description: 'BAMBUU Streetwear — Limited Drop',
           image: '',
           handler: function (response) {
-            // Payment successful
             clearCart();
-            window.location.href = 'index.html?order=confirmed';
+            window.location.href = 'order-confirmed.html?id=' + orderId + '&method=online&pid=' + (response.razorpay_payment_id || '');
           },
           prefill: {
             name:    document.getElementById('ckName').value.trim(),
